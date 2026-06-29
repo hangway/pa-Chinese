@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Brooks 價格行為 · 學習站 L01–L20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1014; --surface:#171a21; --surface-2:#1f232c; --surface-3:#262b35;
+    --border:#2b313c; --border-soft:#21262f;
+    --text:#e9ecf1; --muted:#8a929f; --dim:#5b6371;
+    --accent:#5eb3c4; --accent-dim:#2f6975;
+    --long:#54d18c; --warn:#e0a85a; --danger:#e85d52;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,"Noto Sans TC",sans-serif;
+    --nav-w:282px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
+
+  /* progress bar */
+  #progress{position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:60; transition:width .08s linear;}
+
+  /* layout — single column, no nav */
+  main{max-width:780px; margin:0 auto; padding:0 30px;}
+  @media(max-width:920px){ main{padding:0 18px;} }
+
+  /* hero */
+  .hero{padding:46px 0 30px; border-bottom:1px solid var(--border);}
+  @media(max-width:920px){ .hero{padding:30px 0 24px;} }
+  .hero .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin:0 0 12px;}
+  .hero h1{font-size:34px; font-weight:700; margin:0; letter-spacing:-.015em; line-height:1.12;}
+  @media(max-width:920px){ .hero h1{font-size:27px;} }
+  .hero .h1en{font-family:var(--mono); font-size:13px; color:var(--muted); margin:9px 0 0; letter-spacing:.03em;}
+  .hero .lede{font-size:15px; color:var(--muted); margin:20px 0 0; max-width:60ch; line-height:1.7;}
+  .hero .through{margin:22px 0 0; padding:15px 17px; border-left:3px solid var(--accent); background:var(--surface); border-radius:0 9px 9px 0; font-size:14.5px; color:var(--text); line-height:1.6;}
+  .hero .meta{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin:22px 0 0; letter-spacing:.03em;}
+
+  /* section divider */
+  .section-div{display:flex; align-items:center; gap:15px; margin:54px 0 8px; padding-bottom:14px; border-bottom:1px solid var(--border);}
+  .section-div .sec-num{font-family:var(--mono); font-size:15px; font-weight:600; color:#08222a; background:var(--accent); border-radius:8px; padding:5px 10px; flex:none;}
+  .section-div .sec-h h2{font-size:23px; font-weight:700; margin:0; letter-spacing:-.01em;}
+  .section-div .sec-h .en{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin:2px 0 0; letter-spacing:.08em; text-transform:uppercase;}
+
+  /* lesson */
+  .lesson{padding:30px 0; border-bottom:1px solid var(--border-soft);}
+  .lh{display:flex; align-items:flex-start; gap:14px; margin-bottom:6px;}
+  .lid{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); border:1px solid var(--accent-dim); border-radius:7px; padding:4px 9px; flex:none; background:rgba(94,179,196,.06); margin-top:3px;}
+  .lt h3{font-size:21px; font-weight:600; margin:0; letter-spacing:-.01em; line-height:1.25;}
+  .lt .en{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin:3px 0 0; letter-spacing:.04em;}
+  .lesson.special .lt .en{font-family:var(--sans); font-size:14px; color:var(--muted); letter-spacing:0; line-height:1.55; margin-top:8px;}
+
+  /* lesson body typography */
+  .lbody{margin-top:16px;}
+  .lbody h3{font-size:16px; font-weight:600; color:var(--accent); margin:26px 0 4px; letter-spacing:-.005em; padding-top:6px;}
+  .lbody h4{font-size:14.5px; font-weight:600; color:#cfe6ec; margin:20px 0 4px;}
+  .lbody p{margin:13px 0; font-size:15px; line-height:1.72;}
+  .lbody p strong, .lbody li strong{color:var(--text); font-weight:600;}
+  .lbody strong{color:#cfe6ec;}
+  .lbody ul{margin:13px 0; padding-left:4px; list-style:none;}
+  .lbody ul li{position:relative; padding-left:20px; margin:8px 0; font-size:14.5px; line-height:1.66; color:var(--muted);}
+  .lbody ul li::before{content:""; position:absolute; left:4px; top:11px; width:5px; height:5px; border-radius:50%; background:var(--accent-dim);}
+  .lbody ul li strong{color:var(--text);}
+  .lbody ol{margin:13px 0; padding-left:22px;}
+  .lbody ol li{margin:8px 0; font-size:14.5px; line-height:1.66; color:var(--muted);}
+  .lbody ol li strong{color:var(--text);}
+  .lbody blockquote{margin:16px 0; padding:13px 16px; border-left:3px solid var(--accent-dim); background:var(--surface); border-radius:0 8px 8px 0; color:var(--text);}
+  .lbody blockquote p{margin:4px 0; font-size:14.5px;}
+  .lbody code{font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 6px; border-radius:5px; color:#cfe6ec;}
+  .lbody table{width:100%; border-collapse:collapse; margin:18px 0; font-size:13.5px;}
+  .lbody th{font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); text-align:left; padding:9px 11px; background:var(--surface-2); border-bottom:1px solid var(--border);}
+  .lbody td{padding:9px 11px; border-bottom:1px solid var(--border-soft); color:var(--muted); vertical-align:top; line-height:1.5;}
+  .lbody td strong{color:var(--text);}
+  .lbody hr{border:none; border-top:1px solid var(--border-soft); margin:20px 0;}
+
+  /* synthesis card */
+  .synth{margin:26px 0 10px; padding:22px 22px 8px; border:1px solid var(--border); border-radius:13px; background:linear-gradient(180deg,#191d25,#15181e);}
+  .synth-tag{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--warn); margin-bottom:6px;}
+  .synth p{font-size:14.5px; line-height:1.7; color:var(--muted); margin:11px 0;}
+  .synth strong{color:var(--text);}
+  .synth table{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px;}
+  .synth th{font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); text-align:left; padding:9px 11px; background:var(--surface-2); border-bottom:1px solid var(--border);}
+  .synth td{padding:9px 11px; border-bottom:1px solid var(--border-soft); color:var(--muted); vertical-align:top; line-height:1.5;}
+  .synth td strong{color:var(--text);}
+  .synth blockquote{margin:16px 0; padding:14px 18px; border-left:3px solid var(--accent); background:var(--surface-2); border-radius:0 8px 8px 0;}
+  .synth blockquote p{color:var(--text); font-size:15px; font-weight:500;}
+  .synth ul{margin:13px 0; padding-left:4px; list-style:none;}
+  .synth ul li{position:relative; padding-left:20px; margin:7px 0; font-size:14px; color:var(--muted); line-height:1.6;}
+  .synth ul li::before{content:""; position:absolute; left:4px; top:10px; width:5px; height:5px; border-radius:50%; background:var(--accent-dim);}
+  .synth.capstone{background:linear-gradient(180deg,#1a1f1e,#15181e); border-color:var(--accent-dim);}
+
+  footer.site-foot{margin:50px 0 0; padding:24px 0 10px; border-top:1px solid var(--border); font-family:var(--mono); font-size:11.5px; color:var(--dim); line-height:1.7;}
+  .backtop{position:fixed; right:18px; bottom:18px; z-index:30; font-family:var(--mono); font-size:12px; color:var(--text); background:var(--surface-2); border:1px solid var(--border); padding:9px 13px; border-radius:9px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s;}
+  .backtop.show{opacity:1; pointer-events:auto;}
+
+  @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+
+  /* ---- 走盤決策樹 component ---- */
+  
+  .dtree-tool{max-width:600px;}
+  .dtree-tool .dt-intro{font-size:14px; color:var(--muted); line-height:1.7; margin:18px 0;}
+  .dtree-tool .dt-intro strong{color:var(--text);}
+  #dt-top{scroll-margin-top:74px;}
+  .dtree-tool .trail{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; min-height:8px;}
+  .dtree-tool .chip{font-family:var(--mono); font-size:11px; padding:4px 9px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--muted); display:inline-flex; align-items:center; gap:5px; line-height:1.3;}
+  .dtree-tool .chip .ct{color:var(--dim);}
+  .dtree-tool .chip .cv{color:var(--accent); font-weight:500;}
+  .dtree-tool .trail-empty{font-family:var(--mono); font-size:11.5px; color:var(--dim);}
+  .dtree-tool .card{border:1px solid var(--border); border-radius:14px; background:var(--surface); padding:22px 18px 20px; box-shadow:0 8px 30px rgba(0,0,0,.25);}
+  .dtree-tool .step-meta{display:flex; align-items:center; justify-content:space-between; margin-bottom:13px;}
+  .dtree-tool .step-meta .sn{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);}
+  .dtree-tool .step-meta .tag{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent-dim); border-radius:5px; padding:2px 7px; background:rgba(94,179,196,.06);}
+  .dtree-tool .qtext{font-size:20px; font-weight:600; line-height:1.35; letter-spacing:-.01em; margin:0 0 9px;}
+  .dtree-tool .qhint{font-size:13.5px; color:var(--muted); line-height:1.5; margin:0 0 20px;}
+  .dtree-tool .choices{display:flex; gap:11px;}
+  .dtree-tool .choice{flex:1; min-height:60px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:var(--sans); font-size:17px; font-weight:600; border-radius:11px; cursor:pointer; padding:12px 10px; transition:border-color .12s,background .12s,transform .06s; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;}
+  .dtree-tool .choice:hover{border-color:var(--accent); background:var(--surface-3);}
+  .dtree-tool .choice:active{transform:scale(.98);}
+  .dtree-tool .choice .csub{font-family:var(--mono); font-size:11px; font-weight:400; color:var(--dim); letter-spacing:.04em;}
+  .dtree-tool .verdict{border:1px solid var(--border); border-left-width:4px; border-radius:14px; padding:20px 18px; background:var(--surface); box-shadow:0 8px 30px rgba(0,0,0,.25);}
+  .dtree-tool .verdict .vkind{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 8px;}
+  .dtree-tool .verdict .vtitle{font-size:21px; font-weight:700; margin:0 0 12px; letter-spacing:-.01em; line-height:1.2;}
+  .dtree-tool .verdict .vbody{font-size:14.5px; color:var(--muted); line-height:1.6; margin:0 0 16px;}
+  .dtree-tool .vrows{display:flex; flex-direction:column; gap:1px; border-radius:9px; overflow:hidden; border:1px solid var(--border-soft);}
+  .dtree-tool .vrow{display:grid; grid-template-columns:74px 1fr; background:var(--surface-2);}
+  .dtree-tool .vrow .rk{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); padding:9px 11px; background:var(--surface-3);}
+  .dtree-tool .vrow .rv{font-size:14px; color:var(--text); padding:9px 12px; line-height:1.45;}
+  .dtree-tool .verdict.go{border-left-color:var(--long);} .dtree-tool .verdict.go .vkind{color:var(--long);} .dtree-tool .verdict.go .vtitle{color:#8fe6b6;}
+  .dtree-tool .verdict.caution{border-left-color:var(--warn);} .dtree-tool .verdict.caution .vkind{color:var(--warn);} .dtree-tool .verdict.caution .vtitle{color:#f0cf8f;}
+  .dtree-tool .verdict.no{border-left-color:var(--danger);} .dtree-tool .verdict.no .vkind{color:var(--danger);} .dtree-tool .verdict.no .vtitle{color:#f4a59d;}
+  .dtree-tool .verdict.wait{border-left-color:var(--dim);} .dtree-tool .verdict.wait .vkind{color:var(--muted);} .dtree-tool .verdict.wait .vtitle{color:var(--text);}
+  .dtree-tool .controls{display:flex; gap:10px; margin-top:16px;}
+  .dtree-tool .btn{flex:1; font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:.04em; padding:12px; border-radius:10px; cursor:pointer; border:1px solid var(--border); background:var(--surface-2); color:var(--muted); transition:all .12s;}
+  .dtree-tool .btn:hover{border-color:var(--accent); color:var(--text);}
+  .dtree-tool .btn:disabled{opacity:.35; cursor:not-allowed;}
+  .dtree-tool .btn.copy{margin-top:13px; width:100%; flex:none; color:var(--accent);}
+  .dtree-tool .dt-foot{margin-top:20px; padding-top:14px; border-top:1px solid var(--border-soft); font-family:var(--mono); font-size:11.5px; color:var(--dim); line-height:1.6;}
+  .dtree-tool .legend{display:flex; flex-wrap:wrap; gap:11px; margin-bottom:9px;}
+  .dtree-tool .lg{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--muted);}
+  .dtree-tool .dot{width:9px; height:9px; border-radius:3px; flex:none;}
+  @media(max-width:460px){ .dtree-tool .choices{gap:8px;} }
+
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<main>
+    <section class="hero">
+      <p class="eyebrow">Price Action · 課程大綱完整解答</p>
+      <h1>Al Brooks 價格行為</h1>
+      <p class="h1en">A Complete Walkthrough of the Price Action Curriculum · L01–L20</p>
+      <p class="lede">把整份課程大綱依邏輯順序逐題作答，從「認識市場這場遊戲」一路接到「以交易為志業」。前 11 課給你優勢的來源（讀盤），中間 6 課給你兌現的方法（建倉），最後一課給你「一致」與「不毀掉自己」的框架。</p>
+      <div class="through">在這個 80% 時間無序、你只握有微小優勢的賽局裡，如何一致地把那個小優勢兌現，並在過程中不毀掉自己？——整套課，是這個問題在不同層次上的回答。</div>
+      <p class="meta">Build 2026-06-28 · 配套工具：走盤覆盤台 · 走盤決策樹</p>
+    </section>
+
+    <div class="section-div" id="sec-1"><span class="sec-num">01</span><div class="sec-h"><h2>交易前導</h2><p class="en">Trading Foundations</p></div></div>
+<article class="lesson" id="L01"><div class="lh"><span class="lid">L01</span><div class="lt"><h3>重新認識你所參與的這場遊戲</h3><p class="en">Reframing the Game</p></div></div><div class="lbody"><p><strong>市場的目的與機制。</strong> 市場存在的唯一目的是「促成交易」——把願意買的人和願意賣的人在一個雙方都接受的價位上撮合起來。它透過連續雙向拍賣（continuous double auction）達成：任一時刻都有買方掛單與賣方掛單，成交發生在兩者重疊處，價格因此持續移動。價格不是「對」或「錯」，它只是當下供需的清算點。</p>
+<p><strong>市場的特性。</strong> 三件不容忽視的事：(1) 它本質上是零和、扣除成本後甚至負和的賽局——你的獲利來自別人的虧損；(2) 它大部分時間沒有方向；(3) 它有慣性（inertia），傾向延續正在做的事，直到被決定性地打破。</p>
+<p><strong>為何 80% 時間在震盪。</strong> 因為每一筆成交，買賣雙方對方向的判斷必然相反，而多數時候沒有任何一方握有決定性優勢，價格只能在一個區域來回清算。均衡（區間）才是市場的自然狀態，趨勢只是暫時的失衡。Brooks 的說法：市場約有 80% 的時間處於某種交易區間。</p>
+<p><strong>參與者結構。</strong> 成交量絕大多數（九成以上）來自機構——退休基金、共同基金、避險基金、造市商、程式與高頻交易。個體（散戶）佔的成交量很小。高頻機構在美股佔據相當大份額；台灣市場散戶比例歷史上偏高，但機構與程式化參與逐年上升，外資與自營在權值股與期貨上的主導性很強。</p>
+<p><strong>機構是否必然盈利。</strong> 不是。關鍵在於「不是每個機構都在為每一筆交易賺錢」：退休基金每月必須配置買進、指數基金被動跟蹤、造市商在對沖、企業在避險——這些單子根本不以方向性獲利為目的。所以「聰明錢永遠是對的」是迷思；機構這一側並非鐵板一塊，也不是每家長期都贏。</p>
+<p><strong>散戶的虧損。</strong> 個體交易者每年整體把大量資金（手續費、滑價、加上方向性虧損）輸給場內的強勢參與者，這些就是機構與專業交易者分食的利潤池。你能否生存，取決於你是否停止當這個池子的提供者。</p>
+<p><strong>操縱問題。</strong> 在 Emini、ES 這種巨型流動市場裡，沒有任何單一機構能持續操縱價格——市場太大。共謀在實務上不可行且違法。價格的移動是「集體」造成的，不是某隻黑手。把虧損歸因於被操縱，會讓你停止檢討自己的方法。</p>
+<p><strong>交易者方程式（Trader's Equation）。</strong> 進場的唯一理由是這條不等式成立：</p>
+<blockquote>
+<p><strong>勝率 × 潛在獲利 ＞ 敗率 × 潛在風險</strong>（且扣成本後為正期望）</p>
+</blockquote>
+<p>每一筆交易都該能通過這個檢驗。它把「我覺得會漲」翻譯成可量化的決策。</p>
+<p><strong>期望值為何有上限、勝率與盈虧比為何反比。</strong> 因為市場大致有效。你想要更大的盈虧比（更遠的目標、更緊的停損），勝率必然下降；你想要更高勝率（更近的目標、更寬的停損），盈虧比必然縮水。市場會持續有人站到另一側，把任何「又高勝率又高盈虧比」的甜點套利掉，直到回到平衡。沒有免費午餐，邊際優勢很小且有界。</p>
+<p><strong>合理的期望。</strong> 別期待聖杯。合理的做法是只挑方程式明顯為正的交易，接受任何單一形態都只有溫和優勢，靠紀律與重複把這個小優勢兌現。</p></div></article>
+<article class="lesson" id="L02"><div class="lh"><span class="lid">L02</span><div class="lt"><h3>當我們談論讀圖時，我們在談論什麼？</h3><p class="en">What "Reading Charts" Really Means</p></div></div><div class="lbody"><p><strong>什麼樣的人能獲利。</strong> 能獲利的交易者具備：讀懂價格行為的能力、嚴格的風險控管、一套固定且可重複執行的方法、以及把交易者方程式內化成本能的紀律。技術不是預測未來，而是評估當下的勝率與盈虧比。</p>
+<p><strong>逐根閱讀 K 線是否必要。</strong> Brooks 主張逐根讀。理由：每一根 K 線都是一次多空投票，揭露當下力量對比與意圖。但「讀」不等於「每根都交易」——你逐根理解，卻只在方程式為正時選擇性出手。反方理由是逐根讀可能導致過度交易或決策癱瘓，這是執行紀律要解決的問題，不是放棄讀圖的理由。</p>
+<p><strong>價格行為與圖表功能。</strong> 價格行為就是價格在圖表上的移動——買賣雙方行動留下的足跡。Brooks 的定義寬到「任何圖表上的任何價格變化」。圖表的功能是記錄所有參與者集體決策的結果，顯示供需。</p>
+<p><strong>能否搭配基本面與消息面。</strong> Brooks 幾乎純做價格行為，認為消息與基本面已反映在圖上，日內交易基本不看新聞。他不禁止你用，但提醒：消息常被用來事後合理化壞交易。</p>
+<p><strong>蠟燭圖的構成。</strong> K 線由四個價位繪製：開盤（Open）、最高（High）、最低（Low）、收盤（Close）。實體（body）是開收之間，影線／尾巴（tail/shadow）是超出實體的高低部分。</p>
+<p><strong>K 線的動能（momentum）。</strong> 動能讀的是：K 線整體大小、實體佔比、收盤位置（收在極端＝強）、是趨勢棒還是十字星。比較動能就看連續趨勢棒、實體大小、跳空與重疊程度——一根大實體、收在高點、幾無上影的陽棒，動能強過一根小實體、長影、收在中段的棒。</p>
+<p><strong>該選哪個時間級別。</strong> Brooks 日內主做 5 分鐘 Emini。選擇的判準是：你的個性、資金、可投入的時間。他強調主要只看一個級別，避免過度依賴多級別。</p>
+<p><strong>是否該做多級別綜合決策。</strong> 好處是脈絡與共振；壞處是訊號互相矛盾、決策癱瘓、以及用另一個級別替壞交易找藉口。對初學者，Brooks 傾向先精通單一級別。</p>
+<p><strong>建倉形態（setup）與其構件。</strong> setup 是一個「給你進場理由」的形態，核心構件是訊號 K 線、入場 K 線、跟進 K 線：</p>
+<ul>
+<li><strong>訊號 K 線（signal bar）</strong>：其收盤構成這個 setup，你在它的高／低點外掛突破單等待觸發。</li>
+<li><strong>入場 K 線（entry bar）</strong>：你的單子實際成交的那根。</li>
+<li><strong>跟進 K 線（follow-through bar）</strong>：入場後的下一根，用來確認（或否定）這筆交易。</li>
+</ul>
+<p><strong>反轉 K 線（reversal bar）。</strong> 例如多頭反轉棒：低點低於前幾根、收在接近高點、底部帶尾。它要成為「優質訊號 K 線」需要脈絡配合——出現在支撐／阻力處、出現在趨勢動能衰竭之後、收盤強勁、且方向與你要做的順勢／反轉邏輯一致。脫離脈絡的漂亮反轉棒沒有意義。</p>
+<p><strong>內包／外包 K 線。</strong>
+- <strong>內包棒（inside bar）</strong>：整個區間落在前一根之內，代表停頓、進入「突破模式」。連續內包記為 ii、iii。
+- <strong>外包棒（outside bar）</strong>：區間吞沒前一根，多空兩側都活躍，常是雙邊交易的訊號，意義高度依脈絡。
+- <strong>組合</strong>：ii／iii（連續內包）＝蓄勢待突破；ioi（內外內）等組合各有突破或假突破的傾向。運用原則是把它們當成「動能暫歇、即將選邊」的訊號，而非獨立的進場理由。</p></div></article>
+<div class="section-div" id="sec-2"><span class="sec-num">02</span><div class="sec-h"><h2>市場循環</h2><p class="en">Market Cycle</p></div></div>
+<article class="lesson" id="L03"><div class="lh"><span class="lid">L03</span><div class="lt"><h3>突破：市場參與者的根本意圖</h3><p class="en">Breakout — The Core Intent</p></div></div><div class="lbody"><p><strong>突破（Breakout）的定義。</strong> 價格以力量越過一個先前的重要價位——突破前一個擺動高／低、或區間／形態的邊緣。嚴格地說，要看到一根（或一串）強趨勢棒收在前一極值之外。</p>
+<p><strong>為何突破是一切行為的核心意圖。</strong> 因為每個交易者本質上都在賭一個對自己有利的突破：多頭要價格突破上方並奔跑，空頭要跌破下方。每一筆進場都是對某個方向突破的押注——連回調交易者，本質也是在賭順勢突破會恢復。</p>
+<p><strong>突破常成功還是常失敗。</strong> 常失敗。因為市場大部分時間在區間裡，而區間的定義特徵就是「兩邊的突破都失敗」。在區間中，約 80% 的突破嘗試會失敗。原因是缺乏跟進——突破棒之後沒有人接力，獲利了結者與反向淡化者把它打回去。</p>
+<p><strong>兩兩比較 K 線以區辨四種結果。</strong> 看突破棒之後那幾根的相對關係：
+- <strong>突破成功</strong>：後續出現同向延續棒。
+- <strong>突破失敗</strong>：價格反向穿回突破點之外。
+- <strong>停頓</strong>：出現內包棒或無力的小棒。
+- <strong>反轉</strong>：出現強勁的反向棒。</p>
+<p><strong>突破回調 vs 突破失敗。</strong> 兩者有別。突破回調是價格折返「測試」突破點但守住、隨後恢復（突破其實成功了，只是回踩）；突破失敗是價格完全穿回突破點之外。判準就是：那個突破價位有沒有守住。</p>
+<p><strong>綜合脈絡與動能找進場理由。</strong> 把「你在哪裡」（脈絡：這裡是支撐／阻力？趨勢還是區間？）和「力量多大」（動能）疊在一起評估。分析到什麼程度？到足以判斷交易者方程式是否為正即可，不要過度分析到錯過或自我說服。</p>
+<p><strong>80% 法則與惰性。</strong> Brooks 有好幾條「80%」。其一：區間中約 80% 的突破嘗試失敗。其二：趨勢約 80% 會延續（順勢恢復的機率高）。市場的惰性（inertia）指的是：市場傾向繼續做它正在做的事——趨勢傾向延續，區間傾向延續——直到被決定性打破。</p>
+<p><strong>如何確認突破已成功。</strong> 必須看到跟進：通常是突破棒之後再來一根強同向棒，或一次守住突破點的成功回測。在這些條件成立之前，不能主觀押注突破已確立——否則你只是在猜。</p>
+<p><strong>意外行情（Surprise）。</strong> 一個強勁、出乎預期的移動，把站錯邊的交易者套住（trapped），同時讓沒上車的人踏空。被套者必須認賠出場（提供燃料），踏空者必須追進——兩股力量疊加，造成強勁跟進。</p>
+<p><strong>為何突破後至少兩段推動。</strong> 第一段是初始衝刺；接著一次回調（測試）；然後被套者出場＋踏空者追進，推出第二段。市場天然傾向「兩段」——Brooks 的口訣是「永遠尋找兩段」。</p>
+<p><strong>第二段推動是否一定是終點。</strong> 不一定。第二段的動能決定後續：第二段強勁 → 可能演成急速與通道、甚至更多段；第二段疲弱 → 反轉機率上升。第二段的力道是你判讀下一步的關鍵線索。</p></div></article>
+<article class="lesson" id="L04"><div class="lh"><span class="lid">L04</span><div class="lt"><h3>測試：市場對失衡的自我調節</h3><p class="en">Breakout Test — Self-Correcting Imbalance</p></div></div><div class="lbody"><p><strong>測試（Breakout Test）的定義與目的。</strong> 價格折返回到一個先前價位（突破點、前高／前低、等距目標）去「測試」它。目的是：市場在檢查這個價位還守不守得住——確認那裡還有沒有買方／賣方。</p>
+<p><strong>為何突破後常折返。</strong> 三股力量：突破交易者獲利了結、反向交易者淡化、以及價值交易者在等更好的價格。突破製造了失衡，測試是市場尋回均衡、尋找價值所在的過程。</p>
+<p><strong>測試中的順勢三方競合。</strong> 突破做多者裡：一部分獲利了結（賣）、一部分續抱、一部分在回調更好的價位加碼（買更多）。這三方的力量對比決定測試守不守得住。</p>
+<p><strong>測試中的逆勢三方競合。</strong> 淡化的空頭裡：一部分在價格跌到測試處獲利回補（買）、一部分續抱期待完整反轉、一部分加碼放空。順逆兩側六股力量在測試處交火。</p>
+<p><strong>如何應對高機率測試。</strong> 預期回調會到突破點或某個等距價位；在那裡觀察價格行為（強反轉棒、守住該價位）以順勢進場。測試是順勢交易者最好的進場時機之一。</p>
+<p><strong>測試完成後往哪走。</strong> 傾向恢復突破方向；下一個目標是等距移動或下一個阻力／支撐。</p>
+<p><strong>測試力道的影響。</strong> 強測試（深、逆向動能大）可能預示反轉；弱測試（淺）預示強趨勢延續。測試的「弱」反而是趨勢健康的訊號。</p>
+<p><strong>測試不及／持平／過衝。</strong>
+- <strong>不及（undershoot）</strong>：到不了那個價位——趨勢強、交易者急切。
+- <strong>持平</strong>：乾淨地測到。
+- <strong>過衝（overshoot）</strong>：超過該價位——掃掉停損後反轉。</p>
+<p>過衝最常見，因為市場傾向多走一點去觸發停損，再反轉。</p>
+<p><strong>測試要達到多大幅度才算數。</strong> 需要一個有意義的折返；測試前高／前低通常落在其附近幾個跳動。當價格已逼近前一極值（即使沒精確觸及），就可視為測試發生過。</p>
+<p><strong>測試是否可能多次。</strong> 會。市場常測試不只一次，因為第一次測試未必解決失衡，需要更多交易者被說服才能繼續。</p></div></article>
+<article class="lesson" id="L05"><div class="lh"><span class="lid">L05</span><div class="lt"><h3>回調與趨勢中的持續形態（旗形）</h3><p class="en">Pullbacks & Flags</p></div></div><div class="lbody"><p><strong>測試 vs 回調。</strong> 測試通常指重訪某個特定的先前價位；回調（Pullback）是趨勢中、逆趨勢方向的暫時移動。回調的定義：一段逆趨勢、但不反轉趨勢的暫時運動。</p>
+<p><strong>如何評估逆向運動是回調還是反轉。</strong> 看力道、深度、是否突破趨勢線、是否做出更高高點／更低低點、是否破壞結構。淺、動能弱＝回調；強、深、突破趨勢線又測試極值＝可能反轉。</p>
+<p><strong>回調為何啟動。</strong> 以意圖理解：獲利了結＋逆勢者進場＋價值交易者在等更好價格。以數學理解：當價格在趨勢方向跑得夠遠，新的順勢進場的交易者方程式變差（獲利空間縮小、風險變大），於是動能交易者停手、價值方的反向單介入 → 回調。</p>
+<p><strong>動能交易者 vs 價值交易者。</strong>
+- <strong>動能交易者</strong>：買強勢（買高賣更高），在突破與強棒進場。
+- <strong>價值交易者</strong>：買弱勢（在回調、在價值區買低），認為價格相對價值便宜。</p>
+<p>兩者的競合造成了振盪。</p>
+<p><strong>持續形態作為回調的內部本質。</strong> 旗形是一個回調：上升趨勢中，多頭在累積、空頭在獲利了結；這是一場通常由趨勢方勝出的拉鋸。內部本質是暫時的雙邊交易。</p>
+<p><strong>回調為何結束、趨勢恢復。</strong> 當順勢的價值交易者找到好價格、動能回來；當逆向移動的新進場者耗盡；在支撐處（均線、前突破點、等距目標）。條件包括：守住關鍵價位、出現順勢訊號棒等。</p>
+<p><strong>為何趨勢中找回調＝較高勝率的順勢機會。</strong> 你在趨勢方向、以更好的價格進場（更佳的方程式），背後有趨勢動能，風險更低（停損放在回調之外），又有「趨勢約 80% 會恢復」的傾向撐腰。</p>
+<p><strong>為何上升通道是熊旗、下降通道是牛旗。</strong> 通道是斜的、雙邊的、買賣力道都不純粹。一個上升通道內部的買進是「斜著走、邊買邊有人對作」的弱買進，趨勢線側一旦被向下突破，往往回吐通道的大部分——其行為等同熊旗（傾向向下解決）。反之下降通道行為等同牛旗。核心是：通道弱於急速，通道的結構意味著逆向壓力在累積。</p>
+<p><strong>旗形趨勢線被突破的機率。</strong> 很高（Brooks 的 80% 傾向：旗形趨勢線極可能被突破）。突破後的順序：趨勢線被突破 → 常見一次回測 → 然後恢復或反轉。</p>
+<p><strong>旗形通道線被突破的機率與後續。</strong> 通道線（遠側）被突破的機率較低；一旦過衝突破通道線，常是動能耗竭的訊號，傾向折返回通道內，接著測試趨勢線側。</p>
+<p><strong>回調何時失效。</strong> 當回調變得太深、突破關鍵結構、以力量測試並超越趨勢極值、形成反轉形態時——它就不再是回調，而是反轉，你不能再期待趨勢恢復。</p></div></article>
+<article class="lesson" id="L06"><div class="lh"><span class="lid">L06</span><div class="lt"><h3>區間：雙邊交易狀態</h3><p class="en">Trading Range — Two-Sided Trading</p></div></div><div class="lbody"><p><strong>區間（Trading Range）與單／雙邊。</strong> 區間是價格在支撐與阻力之間振盪、雙邊交易、沒有明顯贏家的區域。單邊（趨勢）＝一方主導；雙邊（區間）＝兩方大致平衡。</p>
+<p><strong>急速段為何偶現區間性格、反之亦然。</strong> 即使是急速也有停頓；區間內部也會有快速移動。市場是碎形的、永遠帶有某種程度的雙邊性，純粹的單邊只是暫態。</p>
+<p><strong>判斷區間狀態的特徵。</strong> 重疊的 K 線、明顯的尾巴、十字星、兩個邊緣都出現假突破、多個擺動高／低落在相近價位、均線走平且被反覆穿越。</p>
+<p><strong>為何邊緣折返。</strong> 在頂部，空頭賣出（阻力）、多頭獲利了結 → 向下折返；在底部，多頭買進（支撐）、空頭回補 → 向上折返。區間交易者淡化邊緣，突破交易者在邊緣被套。</p>
+<p><strong>為何區間把順勢數學從 60% 扭曲成 50%。</strong> 因為區間中突破約 80% 失敗，於是一個在趨勢裡本該 60% 勝率的順勢突破進場，在區間裡掉到約 50%（擲硬幣）。區間抹掉了趨勢優勢——這就是為何在區間裡追突破會被慢慢磨死。</p>
+<p><strong>第二推陷阱（2nd Leg Trap）。</strong> 市場懲罰「顯而易見的交易」：一個移動之後出現回調，交易者進場去吃那個明顯的第二段，市場卻反轉，把他們套住。在區間裡尤其常見——你以為要第二推了，它偏不給。辨識與應對：在區間中對「太明顯」的順勢第二推保持懷疑，優先淡化邊緣而非追中段。</p>
+<p><strong>末端旗形、擴張三角、菱形頂底的成因。</strong>
+- <strong>末端旗形（Final Flag）</strong>：趨勢末端的小旗形，做出最後一次突破（final push）後反轉——反轉前的最後一面旗。
+- <strong>擴張三角</strong>：一連串更高高點與更低低點，波幅放大，兩個方向都出現假突破——一個振幅漸增的區間。
+- <strong>菱形</strong>：先擴張後收斂的三角組合，是較複雜的頂／底。</p>
+<p><strong>窄幅區間／鐵絲網（Tight Trading Range / Barbwire）。</strong> 一串高度重疊的 K 線，常帶十字星與內外包棒；鐵絲網是三根以上重疊、帶明顯尾巴的窄區。極難交易。應對：不要在裡面交易，等突破（但突破也常失敗），或用限價單淡化邊緣。</p>
+<p><strong>窄幅區間中是誰在交易。</strong> 主要是機構／程式在小幅剝頭皮。個體交易者通常無利可圖——區間太小，成本就把利潤吃光。最佳動作是站到一旁。</p>
+<p><strong>用區間規模與此前趨勢比較。</strong> 若區間（接在一段趨勢之後）相對趨勢很小，趨勢傾向延續（它是面旗）；若區間很大、吃掉趨勢的大部分，反轉機率上升。趨勢極值處的寬區間＝可能大反轉；緊小的區間＝延續旗形。</p></div></article>
+<article class="lesson" id="L07"><div class="lh"><span class="lid">L07</span><div class="lt"><h3>反轉：逆勢突破</h3><p class="en">Reversal — Counter-Trend Breakout</p></div></div><div class="lbody"><p><strong>反轉（Reversal）與大小之分。</strong>
+- <strong>小型（Minor）反轉</strong>：一個回調或短暫逆向，不改變趨勢（多數「反轉」是小型且會失敗）。
+- <strong>大型（Major）反轉</strong>：真正的趨勢轉向，需要前置要件成立。</p>
+<p><strong>大型趨勢反轉的四項前置要件（依序等待）。</strong> 以上升趨勢轉跌為例：
+1. <strong>先有一段明確趨勢。</strong>
+2. <strong>趨勢線被強力突破</strong>——空頭展示出能以動能把價格推離趨勢，counter-trend 力量出現（第一個訊號）。
+3. <strong>對原趨勢極值的測試失敗</strong>——價格回頭測試前高，卻做出更低的高點（lower high），或短暫過衝後反轉。
+4. <strong>以力量跌破反轉形態並有跟進</strong>——確認新方向。</p>
+<p>在第 3、4 點成立之前，前面的訊號都只是「可能」，不是認證。</p>
+<p><strong>如何觀察順勢動能衰減（提前掌握）。</strong> 趨勢棒變小、重疊變多、回調變深、無法以信服力做出新極值、極值處出現十字星、動能背離。這些在大幅逆勢走出之前就會出現。</p>
+<p><strong>「高點不再抬升」vs「低點開始降低」何者威脅更大。</strong> 上升趨勢由「更高的高點＋更高的低點」定義。「高點不再抬升」是較早的警訊，但它本身可能只是一次回調。「低點開始降低」（跌破前一個更高的低點、做出更低低點）是對趨勢完整性更嚴重的破壞——它確認賣方已經把價格壓到前一支撐之下，結構性地否定了「更高低點」這條趨勢命脈。簡言之：高高點失守是預警，低低點出現是確認。</p>
+<p><strong>趨勢線被突破代表什麼。</strong> 代表逆勢方已累積足夠的力量／動能去克服趨勢的斜率——是反轉的必要條件，但不充分。</p>
+<p><strong>為何大反轉前會有一次對極值的測試。</strong> 市場必須檢驗趨勢還能不能做出新極值；如果做不到（或過衝後反轉），就確認了衰竭。不及（到不了舊極值＝趨勢弱、反轉機率高）、持平（雙重頂／底）、過衝（超過後反轉＝衰竭／高潮、掃停損）。</p>
+<p><strong>辨識買壓／賣壓加強。</strong> 更大的逆勢棒、連續的逆勢收盤、實體陽／陰棒、跳空、尾巴被克服。</p>
+<p><strong>反轉的規模與所需形態規模。</strong> 大型反轉應導致至少一個等距／一個波段規模的逆向移動；其前置的反轉（頂／底）形態規模也應相稱地夠大——形態越大，可預期的後續移動越大。</p>
+<p><strong>高潮（Climax）。</strong> 一次極端加速——買進高潮（拋物線式上衝、衰竭）或賣出高潮。高潮過程中，順勢交易者蜂擁而入（FOMO、晚進的追逐者），逆勢交易者開始積極淡化；高潮把順勢這一側耗盡。</p>
+<p><strong>強勁運行是突破還是高潮。</strong> 突破有跟進、會延續；高潮不可持續，發生在已延伸的趨勢之後、過衝、然後反轉。脈絡判斷：移動早期＝突破；延伸夠久、拋物線狀＝高潮。</p>
+<p><strong>高潮是否代表大反轉隨之而來。</strong> 不一定。高潮通常導致至少一個交易區間或一次兩段式回調，但未必是完整的趨勢反轉。常見路徑是：高潮 → 區間 → 然後可能反轉或恢復。Brooks：高潮後通常出現約 10 根以上、兩段式的修正；要成為大型趨勢反轉，還需要趨勢線突破＋測試失敗。應對：高潮後先預期一次修正，是否演成反轉要看後續價格行為。</p>
+<p><strong>大反轉能否由「高潮」與「漸進動能衰減」共同構成。</strong> 可以。反轉有兩種風味：高潮式（劇烈衰竭）與漸進式（圓弧、動能背離）。兩者能疊加共同促成反轉。</p></div></article>
+<article class="lesson" id="L08"><div class="lh"><span class="lid">L08</span><div class="lt"><h3>市場循環：價格行為的光譜</h3><p class="en">Market Cycle — The PA Spectrum</p></div></div><div class="lbody"><p><strong>從均衡到失衡再回均衡。</strong> 市場在平衡（區間）與失衡（趨勢）之間循環。趨勢＝失衡，區間＝平衡。循環鏈：突破（失衡開始）→ 通道 → 區間（平衡恢復）→ 新的突破。任一時刻市場都「always-in」多或空——若你必須持有一個方向，是哪一個；這個 always-in 方向在大型反轉處翻轉。</p>
+<p><strong>一段趨勢的四個階段。</strong>
+1. <strong>急速（Spike）</strong>：強而快，趨勢棒接連、幾無回調——動能最強。允許極少回調或停頓。
+2. <strong>窄幅通道（Tight Channel）</strong>：回調小（一兩根），趨勢棒仍主導，均線守得住——允許有限回調。
+3. <strong>寬幅通道（Broad Channel）</strong>：回調較大（可測均線、更深）、重疊更多、雙邊——趨勢線側有買壓、通道線側有賣壓。
+4. <strong>區間（Trading Range）</strong>：橫向、重疊、兩邊都被淡化——平衡恢復。</p>
+<p><strong>各階段允許的建倉。</strong>
+- <strong>急速</strong>：只做順勢（追進、收線市價入場）；不做逆勢。
+- <strong>窄幅通道</strong>：在小回調順勢進場；逆勢剝頭皮風險高。
+- <strong>寬幅通道</strong>：順勢回調進場＋在通道線側做些逆勢剝頭皮。
+- <strong>區間</strong>：淡化兩個邊緣、避開中段、突破多半失敗。</p>
+<p><strong>動能與價值交易者如何共造急速、急速如何自我維持。</strong> 急速中動能交易者強力買進、價值交易者缺席（沒人覺得便宜到該淡化）；急速能自我維持是因為大家對方向有共識、停損連環觸發、晚進者追逐。直到動能交易者耗盡、價值交易者出現，急速才結束。</p>
+<p><strong>急速與窄幅通道是否適用旗形趨勢線 80% 被突破的傾向。</strong> 趨勢線被突破的傾向仍適用，但在強急速／窄幅通道中，這些趨勢線突破往往是小型且會失敗（趨勢隨即恢復）——所以 80% 成立，但「突破」在強趨勢裡傾向失敗。</p>
+<p><strong>窄幅 vs 寬幅通道的區分與策略適配。</strong> 窄幅＝趨勢更強，續抱順勢、不要淡化；寬幅＝較弱、雙邊，可雙向剝頭皮、獲利了結要更快。判準是回調的深度與重疊程度。</p></div></article>
+<div class="synth"><div class="synth-tag">本卷小結 · Synthesis</div><p>突破是失衡的開始（L03），測試是市場對失衡的第一次自我校正（L04），回調是趨勢內部的暫時逆流（L05），區間是平衡完全恢復的狀態（L06），反轉是失衡換向（L07）。L08 把這些拼成一個連續光譜：<strong>急速 → 窄幅通道 → 寬幅通道 → 區間</strong>，再接一次新突破。後面所有的「建倉方案」本質上都是在問同一件事——<strong>我現在站在這條光譜的哪一段，這一段允許我用什麼樣的順勢或逆勢方案。</strong></p></div>
+<div class="section-div" id="sec-3"><span class="sec-num">03</span><div class="sec-h"><h2>讀圖技術</h2><p class="en">Chart-Reading Technique</p></div></div>
+<article class="lesson" id="L09"><div class="lh"><span class="lid">L09</span><div class="lt"><h3>磁體：支撐與阻力</h3><p class="en">Magnets — Support & Resistance</p></div></div><div class="lbody"><p><strong>支撐與阻力的定義。</strong> 支撐（Support）是市場下方一個價位，在那裡買方力量預期會壓過賣方、止住跌勢甚至反轉向上。阻力（Resistance）是上方一個價位，賣方壓過買方。注意兩者都是「預期」——它要被價格證實過才算數。</p>
+<p><strong>何種價格運動才能認證 S/R。</strong> 除非價格在某價位「實際發生過折返（reversal）」，否則我們不說那裡有支撐／阻力。S/R 是被價格行為事後確認的，不是憑空畫上去的——價格在某處轉過一次，那個價位才取得 S/R 身分。一個從沒被測過、從沒讓價格轉向過的價位，只是你的想像。</p>
+<p><strong>S/R 的作用原理——為何反向訂單會聚集在同一價位。</strong> 因為大量交易者使用相同的參考點：前高／前低、整數關卡、均線、等距目標、前一個突破點。在這些價位上，三種人會掛反向單——(1) 價值交易者覺得這裡是價值區、(2) 之前被套的人想在這裡回本出場、(3) 獲利者在這裡了結。市場有「記憶」：大家記得價格上次在哪裡轉，於是這次又在那裡行動。這是自我實現的——因為所有人都盯著同一個價位，訂單聚集，它就真的有效。</p>
+<p><strong>何時穿透、何時折返。</strong> 看動能與脈絡。強動能／強趨勢 → S/R 被直接突破穿透（順勢突破）。弱、雙邊、衰竭的移動 → 在 S/R 處折返。同一個前高，在強趨勢裡會被一刀切過，在區間裡或衰竭段卻會把價格彈回。所以「這個 S/R 會不會守住」這問題，答案藏在抵達它的那段動能裡，不在價位本身。</p>
+<p><strong>為何稱為磁體（Magnet）。</strong> Brooks 用「磁體」稱呼 S/R 與等距目標，因為價格會被吸過去。磁力如何作用：當價格逐漸接近一個磁體，交易者預期它會抵達那裡，於是順著那個方向交易（動能交易者朝磁體推），反而加速了移動——像被拉過去。成因就是「預期」加「掛在磁體上的訂單」（目標單、停損單）共同製造的單向流。</p>
+<p><strong>真空效應（Vacuum Effect）。</strong> 當價格逼近一個清晰的磁體（例如下方一個明確的支撐），本來會買的多頭會「讓開、等價格跌到磁體那個更好的價位再買」，同時空頭趁勢壓——於是沒有買盤在中途接手，價格在真空中快速吸向磁體。一觸及磁體，那群等待的買方蜂擁進場，造成急遽反轉。本質是：逆向的接手力量被「刻意延後」到磁體價位才釋放，中間就成了真空。</p>
+<p><strong>磁體能否指示目的地與路徑。</strong> 磁體告訴你價格可能被吸去「哪裡」（目的地），但不告訴你「如何」到達（路徑）。它可能快速真空過去、也可能慢慢磨過去；可能直線、也可能一路回調。你拿到的是目標，不是路線圖——這是磁體最常被誤用的地方。</p>
+<p><strong>逼近磁體時該做與不該做。</strong> 不該：在價格直奔磁體時還去開新的順勢單——獲利空間已經被吃掉、而且磁體往往是這段移動結束／反轉的地方。也不該追進。該做：在磁體處考慮獲利了結順勢倉；把磁體當成「順勢交易的終點」而非起點。逆勢交易要等到價格抵達磁體、且出現確認，才開始變得合理。</p>
+<p><strong>能否在磁體處直接掛限價單逆勢交易。</strong> 可以，但要謹慎，且分情境。在已確立的區間裡、或在一個很強的磁體＋衰竭脈絡下，用限價單淡化磁體（例如在大支撐掛買限價）是合理的剝頭皮玩法。危險在於磁體可能被穿透——尤其是過衝（價格多走一點掃掉你的停損再反轉）。所以在強趨勢裡盲目用限價單去接磁體是送錢。時機判準：區間或衰竭 → 限價淡化可行（最好分批進、停損放寬）；強趨勢 → 不要接，等價格行為（反轉棒）確認後再進。Brooks 本人偏好等確認多於盲接，除非磁體非常強且脈絡明確偏區間。</p>
+<p><strong>最關鍵的磁體類型。</strong> 找磁體的方法很多，但必須學會運用的是這幾類：前一個重要擺動高／低、趨勢線與通道線、均線（20 EMA）、等距運動目標（見 L10）、整數大關、前一個突破點、區間上下緣、跳空。其中 Brooks 最強調的核心是：<strong>重要擺動點、均線、趨勢／通道線、等距目標</strong>——優先掌握這四類，其餘是補充。</p>
+<p><strong>磁體如何協助進場、止損、止盈。</strong>
+- <strong>進場</strong>：在磁體處依價格行為進場（例如在支撐買）。
+- <strong>止損</strong>：放在磁體之外（放在「理應守住的那個價位」的另一側）。
+- <strong>止盈</strong>：瞄準下一個磁體（在下一個 S/R／等距目標了結）。</p>
+<p>這就是磁體最實用的用途——它同時給你三個價位座標。</p>
+<p><strong>轉折點是否都重要——Major vs Minor 波段點。</strong> 不是所有轉折都重要。<strong>重要（Major）波段點</strong>：引發了一段顯著移動、兩側各有多根 K 線、一眼就看得出來的明顯高／低、導致了趨勢或大回調。<strong>次級（Minor）波段點</strong>：小、夾在一段推動內部、只有一兩根 K 線的小擺動。重要點才是強磁體與有效 S/R；次級點是雜訊。判準很實際——「一眼就讓人注意到的轉折」是重要的，需要瞇眼找的是次級的。</p>
+<p><strong>如何找真正有效的區間上下緣——影線與被測價位。</strong> 區間邊緣不是一條精確的線，而是一個「區帶（zone）」。影線／尾巴不能被忽略——尾巴的極端是一個真正被觸及過的價格，是 S/R 區帶的一部分（而且過衝的尾巴正是停損被掃的地方，它定義了真實極值）。被反覆測試過的價位更重要、更不可忽略（那裡堆了更多訂單）。實務上用最突出的極值＋多根 K 線反轉的那個區域，把它當帶不當線。</p>
+<p><strong>趨勢線 vs 通道線——區別、畫記、動態調整。</strong>
+- <strong>趨勢線（Trend Line）</strong>：畫在回調側（順勢側）。上升趨勢中沿著更高的低點畫（在價格下方）；下降趨勢中沿著更低的高點畫（在價格上方）。這是交易者「靠著買」的線。
+- <strong>通道線（Channel Line / 趨勢通道線）</strong>：在對側畫一條平行線。上升趨勢中沿著高點（在價格上方）。這是移動「過度延伸」的那一側。
+- <strong>畫記</strong>：連兩點、延伸。趨勢線被突破＝逆勢力量的第一個訊號；通道線被過衝＝衰竭訊號。
+- <strong>動態調整</strong>：每出現新回調就重畫，用最相關的近期點；趨勢加速時趨勢線變陡、減速時變緩。Brooks 頻繁重畫趨勢線——它不是聖線，是當下斜率的量尺。</p>
+<p><strong>各類均線的用途、差異、選擇與特性。</strong> Brooks 在 5 分鐘圖用 20 根 EMA。用途：判斷趨勢偏向（價格在 EMA 上＝偏多）、當作動態 S/R（趨勢中回調摸 EMA）、把 EMA 當磁體。SMA vs EMA：EMA 反應較快。要注意的特性——強趨勢中價格停在 EMA 同一側、回調只摸到 EMA；價格大幅乖離 EMA（均線缺口棒）＝過度延伸（見 L17）；EMA 的角度反映趨勢強度；價格反覆穿越 EMA＝區間。別過度依賴均線——它只是「近期價值」的平滑參考，是工具不是系統。</p></div></article>
+<article class="lesson" id="L10"><div class="lh"><span class="lid">L10</span><div class="lt"><h3>等距運動原理</h3><p class="en">Measured Moves</p></div></div><div class="lbody"><p><strong>等距運動（Measured Moves）的定義。</strong> 一段移動傾向走出與前一段約略相等的距離——市場以「等長的推動」運行。做一段、回調、再做一段相似幅度的。投射目標＝把第一段的幅度，從第二段的起點投射出去。</p>
+<p><strong>為何循環往復出現——與程式交易的關係。</strong> 因為極大比例的交易是程式化的，而很多程式用「前一段的幅度」來設目標（這是個簡單、穩健、普遍的規則）。機構把「市場走了 X，就瞄準再走一個 X」寫進演算法。因為大家用相似的等距邏輯，這些目標就成了自我實現的磁體。加上市場是碎形的，「等長推動」的數學在所有級別重複出現。本質上，一群以「獲利＝風險、依前段量度」進場的程式，自己製造了對稱的移動。</p>
+<p><strong>機構與個體可設的盈虧比。</strong> 約 1:1（或接近）的盈虧比最好管理、優勢最容易掌握——等距運動給的目標約略對稱，剛好吻合 1:1 到 2:1。關鍵洞見：盈虧比越小（越接近 1:1），所需勝率越高、但越「可靠地達得到」；等距運動正好提供這種對稱目標，讓數學優勢變得易於掌握。機構大量使用接近 1:1，因為它穩。</p>
+<p><strong>測算等距目標的方案。</strong>
+1. <strong>AB=CD</strong>：A→B 第一段，B→C 回調，C→D 其中 CD 的價格距離＝AB。立基於價值交易者。
+2. <strong>基於急速高度（spike-height）</strong>：量度急速（突破）的高度，從急速頂端／突破點投射。立基於動能交易者。
+3. <strong>基於形態／區間高度</strong>：量度一個區間或形態的高度，從突破點投射。立基於動能交易者。</p>
+<p>（另有：基於趨勢首段、跳空等的量度。）</p>
+<p><strong>AB=CD 的形成與價值交易者邏輯。</strong> A→B 是第一段。B→C 是回調，價值交易者在這裡進場（買回調）。然後 C→D：在 C 進場的價值交易者把止盈目標設在「等於第一段 AB」的距離——他們預期第二段會等於第一段，因為對稱＝「公平價值」。所以 CD＝AB，本質上是因為價值交易者把目標設在等距處。它建立在價值交易者的邏輯：買回調（C）、瞄準一個對稱移動。</p>
+<p><strong>基於急速高度的等距運動與動能交易者邏輯。</strong> 量度急速（那段強突破）的高度，從急速頂端（或突破點）投射出去。在突破買進的動能交易者，把目標設成等於急速的幅度——他們推論這個強移動會重複它的量級。立基於動能：突破的力道等量地向前投射。</p>
+<p><strong>基於形態與區間高度的等距運動與動能交易者邏輯。</strong> 量度一個形態或區間的高度；突破時，把那個高度投射出去。突破區間的動能交易者瞄準一個等於區間高度的移動。立基於：區間裡蓄積的能量，向外釋放成一個等幅移動。</p>
+<p><strong>該優先關注哪一類等距運動——甄選標準。</strong> 優先「多重參考重合（confluence）」的等距——當 AB=CD 目標剛好與前一個擺動點、均線、整數關卡疊在一起，那個目標最強。其次優先來自清晰、強勁移動的等距。判準是：推動段落是否乾淨（清楚的急速／回調），以及與其他磁體是否重合。最好的目標，是好幾個等距與 S/R 擠在一起的價位。</p>
+<p><strong>急速與通道（Spike &amp; Channel）組合。</strong> 一個急速（強而快的突破）後接一個通道（較慢、傾斜的延續）。特性：急速設定動能，通道是較有秩序、帶回調的延續。它有兩個關鍵磁體行為——(1) 等距目標常＝急速高度的投射（通道末端常落在約 1–2 倍急速處）；(2) 急速與通道走完後，價格傾向回測「通道的起點＝突破點」，那個起點是強磁體。變體：多頭與空頭版本；緊通道 vs 鬆通道；通道本身常就是「第二段」。實戰含意：別在通道末端追順勢（接近等距目標、又接近會被回測的反轉區）。</p>
+<p><strong>50% 回調（50% Pullback）。</strong> 價格回撤前一段移動約 50%。為何能當磁體：因為 50% 代表「公平價值」／多空都認可的中點——它是這段移動的平均價。價值交易者把 50% 視為價值價，於是價格被吸向 50% 回撤處。同時它也吻合等距邏輯：一個守住的 50% 回調，會投射出一個等幅的第二段（讓回調點正好是中點）。Brooks 指出 50% 回撤是最可靠的磁體之一——很多趨勢在恢復前回撤約 50%，很多等距運動的回調就落在 50%。</p>
+<p><strong>為何等距與 50% 在古典形態學、斐波那契、亞當理論裡都見得到。</strong> 因為它們描述的是同一個市場行為——等長推動與中點回歸——只是用不同詞彙。斐波那契的 50%／61.8%、古典「量度移動／旗桿目標」、亞當理論的對稱／鏡射、江恩——全都是把「市場傾向以對稱、成比例的推動運行、並回歸中點」這件事編碼成不同的地圖。行為是真的（由價值／動能交易者的數學與程式驅動）；各門派是同一塊地形的不同地圖。對神祕化的框架可以存疑，但這些價位之所以有效，一是因為夠多交易者盯著它（自我實現），二是因為它們近似於「兩段式移動」的天然對稱。</p></div></article>
+<article class="lesson" id="L11"><div class="lh"><span class="lid">L11</span><div class="lt"><h3>為推動計數與數 K 線方法</h3><p class="en">Counting Legs & Bar Counting</p></div></div><div class="lbody"><p><strong>趨勢 / 波段 / 推動的級別次序。</strong>
+- <strong>趨勢（Trend）</strong>：最大——整體方向性移動。
+- <strong>波段（Swing）</strong>：次一級——趨勢內、夾在重要回調之間的一段可觀移動。
+- <strong>推動（Leg）</strong>：三者中最小——波段內、夾在次級回調之間的單一方向移動。</p>
+<p>次序：趨勢 ⊃ 波段 ⊃ 推動。而推動還能再切分為更小的推動（碎形）——在更低級別或更細的計數上，每一段推動本身又是一個小趨勢。</p>
+<p><strong>通常包含幾個。</strong> 一段趨勢通常含 2–3 個波段（「永遠先找兩段」這條口訣在每個級別都成立）。一個波段通常含 2–3 段推動。推動可以再切分（每段推動都是有自己推動的小趨勢）。這是碎形性質。</p>
+<p><strong>學會計數的意義。</strong> 為了知道「這段移動走到生命週期的哪裡」——走完 2–3 段後，回調／反轉變得可能。它讓你 (1) 避免太晚進場（第二／三段之後的順勢交易是壞交易）、(2) 預見反轉、(3) 為形態分類、(4) 管理持倉（在預期的段數走完後止盈）。</p>
+<p><strong>為何 2–3 推後常回調——如何用以預見反轉。</strong> 因為交易者也在數——兩段後很多人已獲利了結、動能轉弱；三推之後（尤其帶楔形／背離）買盤耗盡。市場有強烈的「先走兩段、再回調」傾向；而「三推（three-push）」常標記反轉。用法：當你看到第三推、動能卻更弱（K 線變小、出現背離），預期反轉——這就是楔形反轉 setup。數到 2 或 3 段，就是趨勢成熟的警報。</p>
+<p><strong>依推動次數為形態分類。</strong>
+- 1 段＝單純回調／衝刺。
+- 2 段＝ABC 回調／雙重底頂（兩段下、再兩段上）。
+- 3 段（三推）＝楔形（上升／下降楔形），常是反轉形態；三角。
+- 擴張＝段數增加且幅度漸大。</p>
+<p>形態本質上就是用「幾段＋形狀」命名的。</p>
+<p><strong>切分推動的客觀原則（避免主觀多解）。</strong> Brooks 給了客觀規則，主要幾種：
+1. <strong>趨勢線突破</strong>：一段推動在它的趨勢線被突破時結束（回調後開始新的一段）。每次微趨勢線被破又恢復＝新的一段。
+2. <strong>數 K 線（High/Low 1–4）</strong>：在多頭回調中，H1 是回調後第一根高點高於前一根高點的 K 線，標記該回調段的結束。
+3. <strong>新極值後回調再新極值</strong>：一段＝走到新高／低 → 回調（一根或多根逆向）→ 恢復。
+4. <strong>跳空／訊號棒</strong>。</p>
+<p>所以你可以用「趨勢線突破」「H/L 計數」或「新極值＋回調＋新極值」來數段。</p>
+<p><strong>這些原則的共通與不相容、能否綜合使用。</strong> 它們大量重疊——一次趨勢線突破通常同時也是你會用數 K 線數到的那個回調。多數情況相容，可互相交叉驗證：若「趨勢線突破計數」與「數 K 線計數」一致，你的判讀就穩。不相容出現在推動大小懸殊時（一個小抖動 vs 一段大推動）——你必須選定一致的級別。解法是：固定一個「級別（degree）」、一致地套用一種方法，再交叉驗證。它們是同一碎形結構的不同鏡頭。</p>
+<p><strong>「重視推動外觀的匹配程度」。</strong> 計數時（尤其為了等距運動與楔形），各段推動應在大小與形態上約略相似。若你把一段巨大推動和一段微小推動數成「兩段」，你的等距投射與反轉預期都會出錯（這就是偏誤）。有效的兩段或三段結構，各段是成比例相似的。推動大小懸殊→你多半數錯了級別→導致壞目標與假反轉訊號。</p>
+<p><strong>數 K 線（Bar Counting）。</strong> 一種專用於回調的方法——數 K 線以辨識回調的結束與進場點。
+- 在<strong>多頭趨勢／多頭旗形（回調向下）</strong>中，你等向下的回調結束、多頭恢復向上。<strong>High 1</strong> 是回調中第一根高點高於前一根高點的 K 線（買方第一次嘗試上攻）；若它失敗、價格再做一段下行，下一根高點高於前一根的就是 <strong>High 2</strong>；H3、H4 依此類推。多頭旗形中的 <strong>High 2</strong> 是經典的高機率順勢買點。
+- 在<strong>空頭趨勢／空頭旗形（回調向上）</strong>中，<strong>Low 1</strong> 是第一根低點低於前一根低點的 K 線，<strong>Low 2</strong> 是第二次向下嘗試。空頭旗形中的 <strong>Low 2</strong> ＝經典順勢空點。</p>
+<p>「1、2、3、4」數的是順勢這一側「嘗試恢復趨勢」做了幾次。</p>
+<p><strong>何種脈絡才可以數 K 線——如何區分 H/L 1–4。</strong> 數 K 線只在正確脈絡下有效——具體是「趨勢中的回調（旗形）」，或「區間的邊緣」。強急速裡不數 H/L。脈絡（較大的趨勢）決定你該數 High（為了買）還是 Low（為了賣）：在多頭趨勢數 High 來買回調；在空頭趨勢數 Low 來賣回調。H2／L2 最常被交易，因為兩次嘗試往往＝回調的兩段走完、結束；H3 常＝楔形／三角；H4→回調正在失敗、轉成區間或反轉。在空頭趨勢裡出現的 H2（買訊號）是可疑的——你該等的是 L2。</p>
+<p><strong>計數推動 vs 數 K 線——異同與貫通理解。</strong>
+- <strong>計數推動（leg counting）</strong> 在較大級別運作——數趨勢／波段的主要推動，判斷成熟度（2–3 段 → 反轉）。
+- <strong>數 K 線（H/L 1–4）</strong> 在較細級別運作——在單一回調內部，數 K 線／嘗試次數來抓進場時機。</p>
+<p>兩者是同一碎形邏輯的不同尺度：高級別的一段「推動」，是由你在低級別會去數的 K 線組成的。貫通的看法是——<strong>數 K 線替你抓「進這一段」的精確時機；計數推動告訴你正在進的是較大結構的第幾段、以及到底該不該進。</strong> 你用計數推動管脈絡與風險（這是第 1 段還是第 3 段？），用數 K 線管精確進場。強多頭趨勢的第一次回調（計數推動）裡的 H2 買進（數 K 線）＝高機率；但第三段上漲之後（計數推動說趨勢已成熟）的同一個 H2 買進＝低機率。所以你把兩者<strong>嵌套</strong>使用：大尺度定方向與該不該做，小尺度定何時扣扳機。</p></div></article>
+<div class="synth"><div class="synth-tag">本卷小結 · Synthesis</div><p>L09 給你<strong>縱向的價位錨點</strong>（價格被吸去哪、哪裡該守）。L10 給你<strong>距離尺</strong>（從這裡到那裡有多遠、止盈該擺哪）。L11 給你<strong>時間／序列感</strong>（現在走到第幾段、還能不能進、進場精確時機）。</p>
+<p>把三者疊起來，一筆交易的完整座標就齊了：<strong>在哪個磁體附近、依哪一段推動的數 K 線訊號進場、停損放在哪個磁體外、止盈瞄準下一個等距目標或磁體。</strong> 這正是 Part 3 每一個建倉方案要反覆套用的骨架——後面六課（L12–17）本質上是把這套座標系，分別套到急速、回調、區間、反轉等不同脈絡上。</p></div>
+<div class="section-div" id="sec-4"><span class="sec-num">04</span><div class="sec-h"><h2>建倉方案</h2><p class="en">Entry Methods</p></div></div>
+<article class="lesson" id="L12"><div class="lh"><span class="lid">L12</span><div class="lt"><h3>交易風格：波段與剝頭皮交易的選擇</h3><p class="en">Swing vs Scalp</p></div></div><div class="lbody"><p><strong>對手方採用什麼策略。</strong> 當你下單，對手方用的是「相反」的策略。你做波段（高盈虧比、低勝率、賭大移動），對手方通常是剝頭皮者（低盈虧比、高勝率、淡化你、賺一小段就跑）。每一筆交易，另一側都有人持相反信念、且常是相反風格。</p>
+<p><strong>為何兩種系統互為對手方。</strong> 因為數學是守恆的。你用 5 點停損賭 10 點移動（2:1，約 40% 勝率打平），賣給你的人樂於剝頭皮——他認為會反轉、他賺 2 點（高勝率、低盈虧比）。他在賭你的大移動不會發生。市場把這兩群人平衡起來：任一筆交易裡，一側要大移動（波段），另一側預期小移動／反轉（剝頭皮）。</p>
+<p><strong>波段交易（Swing Trade）的定義。</strong> 為較大移動而持有的交易，獲利遠大於風險（例如獲利至少 2 倍風險），願意回吐浮盈、忍受回調，以捕捉大移動。勝率較低，但贏家很大。</p>
+<p><strong>剝頭皮交易（Scalping）的定義。</strong> 為小而快的利潤而做，在很小的目標止盈（獲利 ≤ 風險或接近），勝率高，快速出場。在 Emini 上，剝頭皮就是「目標相對風險很小」的交易。</p>
+<p><strong>波段交易者。</strong> 核心意圖：捕捉大移動、讓贏家跑、用許多小虧損換取偶爾的大獲利。個性：有耐心、能容忍回吐浮盈、能接受經常做錯、有紀律地續抱。行動：在趨勢的強 setup 進場、抱過回調、分批出場或移動停損。</p>
+<p><strong>剝頭皮交易者。</strong> 核心意圖：高勝率、賺取穩定的小利、把暴露時間降到最低。個性：快、果斷、需要高準確率、無法容忍大回撤、傾向快速止盈。行動：淡化極值、快速了結、頻繁交易。</p>
+<p><strong>兩種系統的難處與危險。</strong>
+- <strong>高盈虧比、低勝率（波段）</strong>：心理上殘酷——連敗串、頻繁的小虧損、要坐得住回撤又要抱得住贏家。危險是你撐不過那串虧損，剛好在大贏家來臨前放棄系統；回吐浮盈也很痛。
+- <strong>低盈虧比、高勝率（剝頭皮）</strong>：危險是一次大虧抹掉許多次小贏（風險不對稱）；需要極高準確率與對停損的鐵紀律；若你讓一次剝頭皮虧損失控（不認停損），一次就吃掉很多次的贏。加上頻繁交易的高成本、與精神耗損。</p>
+<p><strong>各自需發展的能力與代價。</strong> 波段交易者需要耐心、不微管理、接受低勝率；代價是忍受許多虧損與回撤。剝頭皮者需要速度、精準、對停損的鐵紀律、長時間盯盤；代價是持續的專注、對準確率的高要求、與隨時可能爆掉的大虧風險。</p>
+<p><strong>錯配策略與持倉方式的重大風險。</strong> 這是 Brooks 反覆強調、也是初學者的死亡螺旋：若你以剝頭皮的邏輯進場（小目標）卻像波段一樣持有（不肯了結那小利、想要更多），或以波段進場卻剝頭皮出場（賺一點就砍掉贏家）——你摧毀了自己的數學。致命組合是：<strong>賺剝頭皮大小的小利、卻像波段一樣放任虧損變大＝小贏＋大虧＝必然破產。</strong> 你必須匹配：剝頭皮進場 → 剝頭皮出場＋緊停損；波段進場 → 波段目標並抱住。會殺死你的錯配是「我快快獲利、卻給虧損空間」——這正好是有效做法的反面，也正是抄底者最常掉進去的陷阱。</p>
+<p><strong>精明交易者能否因時制宜混用。</strong> 能。老手會適配——強趨勢裡做波段（抱大移動、甚至移動停損加碼）；區間裡剝頭皮（在邊緣快速了結）。Brooks 本人就這麼做。也可以「一半波段、一半剝頭皮」——部分倉位剝頭皮了結、留一部分當跑單。但這需要「知道自己在哪個 regime」的能力。</p>
+<p><strong>學習者該做哪一類、頻率如何。</strong> Brooks 的建議：初學者應聚焦波段（或至少讓獲利 ≥ 風險），因為剝頭皮要求的準確率太高、太不寬容、最容易爆。而且要<strong>低頻交易</strong>，只取最好的 setup。高頻剝頭皮是最難的路，也是初學者爆倉的地方。寧可少做幾筆高品質的波段。頻率：質重於量。</p></div></article>
+<article class="lesson" id="L13"><div class="lh"><span class="lid">L13</span><div class="lt"><h3>急速交易方法</h3><p class="en">Trading Spikes</p></div></div><div class="lbody"><p><strong>急速與窄幅通道的總體原則。</strong> 只做順勢。在急速與窄幅通道裡趨勢很強；你買高賣更高（或賣低、補更低）。不做逆勢。積極順勢進場、抱到等距目標。原則一句話：<strong>強趨勢裡，唯一的好交易是順勢；每一筆逆勢交易，頂多是一次會虧的剝頭皮。</strong></p>
+<p><strong>急速何時轉入通道。</strong> 當回調開始出現——一根回調棒、一根內包棒、一根帶尾的棒——動能放慢，第一次顯著回調（或第一根沒有進展的棒）就標記急速 → 通道的轉換。急速中 K 線是接連的趨勢棒、幾無重疊；一旦出現重疊、回調、實體變小 → 它在變成通道。</p>
+<p><strong>辨識急速 vs 窄幅通道。</strong> 急速＝接連的大趨勢棒、收在極端、幾無重疊、跳空、沒有回調。窄幅通道＝仍在趨勢，但有小回調（一兩根）、K 線略有重疊、斜率穩定、緊貼 20 EMA。窄幅通道仍是「單邊」——逆勢者持續虧損。</p>
+<p><strong>為何追漲殺跌有道理、何時有利何時招損。</strong> 強趨勢／急速裡，趨勢極可能延續（惰性、80% 法則），所以買高（追）是合理的，因為它會更高——這是動能交易者的邏輯。有利可圖的追進：追進強突破／急速且有跟進、在趨勢早期、不靠近磁體／目標。招致虧損的追進：追得太晚（2–3 段之後）、追進磁體／阻力、追一個會失敗的弱突破、在區間裡追。所以追進在急速裡有效，在區間與靠近目標處致命。</p>
+<p><strong>突破後如何恰當追進、有效突破的特徵。</strong> 在突破棒上方掛突破單進場、或買強棒的收線、或買一個小回調（H1）。有效突破的特徵：大趨勢棒、收在接近極端、動能放大、帶跳空突破、無立即反轉、有跟進棒。強突破是大實體、小尾、收在最高（多頭）。弱突破：小實體、大尾、收在棒身中段 → 很可能失敗。</p>
+<p><strong>收線市價入場（Buy &amp; Sell the Close）。</strong> 強急速裡，在每根強趨勢棒的收盤直接市價進場（多頭急速就買陽趨勢棒的收線）。
+- <strong>止損</strong>：放在訊號棒下方／最近擺動低點下方／固定一段（例如該棒或前一棒之下）。
+- <strong>止盈</strong>：等距目標（急速高度投射）、或抱住趨勢分批出場。</p>
+<p>邏輯：急速裡等回調就是錯過行情，所以在收盤就進。停損較寬（急速不太回調，但若它反轉你就是錯了）。</p>
+<p><strong>利用「強趨勢首次反轉嘗試傾向失敗」。</strong> 強趨勢裡，逆勢的第一次嘗試通常失敗。所以你「淡化那個逆勢嘗試」——當逆勢移動失敗時，順勢進場。例如強多頭裡，第一次回調想向下突破（一個 Low 1 賣訊號）通常失敗 → 它失敗時你買。失敗的首次反轉，本身就變成順勢進場點。</p>
+<p><strong>逆 1 失敗、順 1 成功的方案。</strong> 多頭趨勢裡：逆 1＝空頭的第一個訊號（逆勢），它失敗時就是你的買點；順 1＝順勢方向的第一個多頭訊號（H1），它成功。合起來：一根空頭訊號棒形成，你甚至會看到「假跌一個跳動再反轉向上」＝失敗的 L1／失敗的空頭突破 → 在其上方買。
+- <strong>止損</strong>：失敗低點下方／訊號棒下方。
+- <strong>止盈</strong>：新高／等距／波段。</p>
+<p>邏輯：被套的空頭（賣了那個失敗訊號）必須回補，為上漲提供燃料。這是最高機率的順勢進場之一。</p>
+<p><strong>為何突破遠＋測試淺有利持倉、相反代表風險。</strong> 突破走得「遠」（大急速）才回調，且回調（測試）「淺」（沒回撤多少）＝極強趨勢 → 有利順勢持倉（趨勢有動能、多頭急切、不讓它深回）。相反，突破走不遠＋深測試（回撤掉突破的大部分）＝弱、雙邊 → 失敗／反轉風險；別持倉，趨勢可能在結束。所以：突破的距離＝強度；回調的深度＝強度的反面。遠＋淺＝強，抱；近＋深＝弱，謹慎。</p>
+<p><strong>持倉路徑上什麼會障礙獲利、如何應對。</strong> 障礙：嚇你出場的回調、打到停損的深回調、趨勢停滯轉入通道／區間、高潮、抵達磁體／目標（反轉風險上升）、十字星／動能流失。應對：急速裡用適當（較寬）的停損，讓正常回調不把你洗出去；趨勢成熟時移動停損；在磁體處分批了結；留意急速→通道→區間的轉換並收緊；第一次回調別恐慌（首次反轉通常失敗），但對一個帶跟進的強反轉要尊重。</p></div></article>
+<article class="lesson" id="L14"><div class="lh"><span class="lid">L14</span><div class="lt"><h3>回調交易方法</h3><p class="en">Trading Pullbacks</p></div></div><div class="lbody"><p><strong>回調的總體原則、什麼是旗形回調。</strong> 在多頭趨勢買回調（空頭趨勢賣回調）——在更好的價格順勢進場。等回調出現結束跡象（順勢訊號棒、守住某磁體如 EMA／等距／50%），再進。原則：回調給最好的順勢進場（好的盈虧比、趨勢動能在背後）。<strong>旗形回調</strong>＝形狀像旗的回調——逆趨勢的橫向／反斜整理（多頭趨勢中的牛旗＝看起來像旗的小回調）。它是「以持續形態身分運作」的回調。</p>
+<p><strong>持續形態與反轉形態有無本質差異。</strong> Brooks 的關鍵洞見——它們本質上是「同一個形態」；差別只在脈絡與結果。一個雙重底在下降趨勢底部是反轉，但同樣形狀出現在多頭趨勢中段就是牛旗（持續）。楔形可以是反轉、也可以是回調（楔形旗）。形狀不決定持續或反轉——脈絡（它在哪裡形成、較大的趨勢）才決定。所以「反轉形態」在它作為趨勢中的回調出現時，可以拿來做順勢（持續）交易。這很深刻：每個反轉形態，依位置不同，也是一個持續形態。</p>
+<p><strong>綜合脈絡、用反轉形態做順勢交易。</strong> 多頭趨勢裡，當一個回調形成「空頭反轉形態」的形狀（例如回調中的小頭肩或雙重頂）卻失敗（因為多頭強），你買它的失敗。或者，一個回調形成雙重底（回調本身的順勢反轉）——你在回調結束時買它。脈絡（多頭）告訴你偏向順勢解讀：回調的下行會反轉向上。所以你用「回調的反轉」當順勢進場。</p>
+<p><strong>雙重頂／底回調方案。</strong> 多頭趨勢裡，一個回調做出兩次向下推、到約略相同的低點＝「雙重底回調」（亦稱雙重底牛旗）。第二低守住時，在訊號棒上方買。
+- <strong>止損</strong>：雙重底下方（兩個低點中較低者／訊號棒下方）。
+- <strong>止盈</strong>：前高／等距／波段（順勢所以做波段目標）。</p>
+<p>空頭趨勢則是雙重頂熊旗：在下方賣、停損在上、目標前低。</p>
+<p><strong>楔形頂／底回調方案。</strong> 楔形回調＝三次推（三段回調）形成楔形。多頭趨勢裡，「楔形牛旗」＝三次向下推（一次比一次低）形成楔形 → 第三推守住／反轉向上時買。
+- <strong>止損</strong>：楔形下方（第三推低點／訊號棒下方）。
+- <strong>止盈</strong>：前高／等距。</p>
+<p>楔形是更高機率的「回調反轉」，因為三推常耗盡逆勢方。空頭趨勢則是楔形熊旗＝三次向上推 → 賣。</p>
+<p><strong>對決線（Dueling Line）。</strong> 指兩條對立的線同時在場、彼此較勁的局面——例如回調的逆勢趨勢線 vs 較大趨勢的順勢趨勢線（或通道線）。當這場「對決」分出勝負——逆勢（回調）趨勢線被突破、同時價格守住順勢趨勢線——這個分勝負的瞬間給你一個高期望的進場。它提升期望的原理是：你正好在「對立力量被擊敗」的那一刻進場，方向確認度最高、停損可放在剛被守住的那條線之外。本質是「線的匯合（confluence）」——多條線在同一處表態，勝率與盈虧比同時改善。</p>
+<p><strong>如何應對失敗的形態、失效後的新機會。</strong> 形態失敗時會套住交易者，而那個失敗本身變成相反方向的新高機率 setup。例如失敗的牛旗突破（價格向上突破旗形卻反轉）套住突破買方 → 一個賣 setup；失敗的雙重底 → 套住多頭。Brooks：「失敗的形態，常是比原形態更好的 setup。」如何介入：在失敗的方向進場（與失敗的形態相反），停損放在失敗點之外，瞄準等距目標。關鍵是「失敗的突破 → 第二進場」——第一個訊號常失敗，而失敗後的<strong>第二進場</strong>才成功。所以你等那個失敗、取第二進場。</p>
+<p><strong>靈活轉換數 K 線與計數推動、什麼規模的形態更易交易。</strong> 用計數推動評估旗形（這是兩段還是三段回調？），用數 K 線（H/L 1–4）抓進場時機。流暢切換：數回調的段數（例如兩段回調＝H2 進場），同時內部數 K 線。較大、較清晰的旗形（較多 K 線、段落分明）比微小緊繃的更易交易；大到有清楚訊號棒與可量目標的旗形就可交易；鐵絲網（太小）不行。「適中尺寸」的旗形——不太緊、結構清楚——最好交易。</p>
+<p><strong>依性格為同一方案適配不同勝率／盈虧比風格。</strong> 同一個 setup（例如牛旗 H2 買）可當剝頭皮做（取小利、高勝率）或當波段做（抱到等距／波段、勝率較低但獲利較大）。喜歡高勝率的人取剝頭皮版（較緊目標）；喜歡大盈虧比的人抱到波段。也可兩者並用（取一部分剝頭皮、留一個跑單）。所以同一進場，靠「在哪止盈、怎麼移停損」就能適配你的心理偏好。</p></div></article>
+<article class="lesson" id="L15"><div class="lh"><span class="lid">L15</span><div class="lt"><h3>區間交易方法</h3><p class="en">Trading Ranges</p></div></div><div class="lbody"><p><strong>區間的總體原則。</strong> 買低（在支撐）、賣高（在阻力）、淡化邊緣、剝頭皮（快速了結）、預期突破失敗。做趨勢交易的「相反」。在區間頂部賣、底部買。快速了結（剝頭皮），因為邊到邊的移動有限且可能反轉。不要交易中段。一句話：<strong>區間裡，買低、賣高、剝頭皮。</strong></p>
+<p><strong>確定區間形成的條件與步驟。</strong> 區間在你看到以下時確認：(1) 兩個方向都出現失敗的突破（向上試了失敗、向下試了失敗）、(2) 至少兩次向上推與兩次向下推、K 線重疊、(3) 明顯尾巴、十字星。步驟上：你需要頂（向上突破失敗）與底（向下突破失敗）都被建立——通常在一次突破失敗、價格反轉到另一側又失敗之後，區間才成立。單一次失敗的突破不夠；兩個邊緣都要被測過（常是每個邊緣「兩次嘗試」）。20 EMA 走平且被反覆穿越。</p>
+<p><strong>旗形回調、寬幅通道與區間的等效程度。</strong> 寬幅通道的行為很像區間——它雙邊交易，你可以在兩個邊緣剝頭皮（趨勢線側與通道線側），逆勢剝頭皮也行得通。所以寬幅通道是「帶傾斜的區間」。但它仍有趨勢偏向（順勢側機率較高），所以你仍應偏向順勢、把通道線側的逆勢只當剝頭皮。旗形回調是趨勢中較小的區間——本質是迷你交易區間，但趨勢脈絡意味著你順勢交易它（買牛旗）。所以：寬幅通道 ≈ 區間但保留趨勢偏向；旗形＝迷你區間，順勢做。結構上等效（雙邊），但趨勢脈絡改變你往哪邊靠。</p>
+<p><strong>區間中何處有數學優勢、何處應避免。</strong> 優勢在<strong>極值</strong>——在底部附近買（帶訊號）、在頂部附近賣。區間的<strong>中段</strong>是你該避免交易的地方（沒優勢——50/50，碰到頂和碰到底一樣可能）。也要避免在頂部附近買、底部附近賣（那是追進反轉區）。所以：在邊緣順著反轉做、完全避開中段。</p>
+<p><strong>利用「突破失敗」看衰突破、爭取利潤。</strong> 因為約 80% 的區間突破失敗，你可以淡化突破——當價格突破區間上方卻停滯／反轉（失敗的突破），你賣（放空），賭它回到區間內。
+- <strong>進場</strong>：在失敗的突破上（突破停滯後、區間上緣處／之上的反轉棒），或突破棒低點下方。
+- <strong>止損</strong>：突破高點上方（失敗突破的極值／該棒之上）。
+- <strong>止盈</strong>：區間另一側（或中段）。</p>
+<p>邏輯：被套的突破買方必須出場，把價格推回。</p>
+<p><strong>利用真空效應、爭取急赴邊緣的利潤。</strong> 當價格在中段、而邊緣有磁體時，價格會真空奔向邊緣（買賣方在等邊緣）。你可以做這個奔向邊緣的真空移動——但更好的交易是在邊緣、真空抵達後淡化它（真空常過衝，然後反轉）。
+- <strong>進場</strong>：邊緣處，當真空移動抵達並停滯時。
+- <strong>止損</strong>：邊緣之外（過衝之外）。
+- <strong>止盈</strong>：回向中段或另一側。</p>
+<p>所以你把真空的過衝當成邊緣處的精準淡化進場。</p>
+<p><strong>利用突破、回調、再突破爭取轉入失衡的利潤。</strong> 這是你交易區間「結束」／成功突破（那有效的 ~20%，亦即恢復成趨勢）的方法。當價格突破區間、回調（測試突破點＝突破回調）、然後再次突破（恢復），這個「突破—回調—再突破」就是進入新趨勢（失衡）的高機率進場。
+- <strong>進場</strong>：第二次突破上／突破回調守住後（突破點處的順勢訊號）。
+- <strong>止損</strong>：突破回調低點下方／訊號棒下方／回到區間內。
+- <strong>止盈</strong>：等距（區間高度投射）——現在做波段，因為它是新趨勢。</p>
+<p>邏輯：第一次突破常失敗或需要測試，等「突破—回調—再突破」濾掉假突破、讓你以清楚的停損進入真正的移動。這是從區間交易（淡化）橋接到趨勢交易（波段）的關鍵。</p></div></article>
+<article class="lesson" id="L16"><div class="lh"><span class="lid">L16</span><div class="lt"><h3>反轉交易方法</h3><p class="en">Trading Reversals</p></div></div><div class="lbody"><p><strong>大型趨勢反轉的總體原則。</strong> 等反轉「被掙得」——趨勢線突破＋對極值的測試失敗（更低的高點／更高的低點）。只在延伸趨勢的末端、在重要 S/R、有清楚反轉形態時做反轉。在反轉 setup（失敗的極值測試）進場，瞄準波段（大型反轉導致大移動）。原則：多數反轉嘗試失敗，所以要挑——要求趨勢顯露真實的弱（破趨勢線、做不出新極值），才押注反轉。</p>
+<p><strong>反轉訊號出現 vs 反轉要件確立的區別、為何最佳機會總在確立之前。</strong> 反轉訊號（一根反轉棒、單一 setup）經常出現、且通常失敗。大型反轉<strong>要件確立</strong>（趨勢線突破＋測試失敗＋反向突破＋跟進）是完整確認。弔詭在於：等反轉完全確認時，最佳進場（與最佳盈虧比）已經沒了——你會進得很晚、追、停損很遠、移動已延伸。最佳反轉進場在<strong>完全確認之前</strong>——在對極值的失敗測試處（那個更低的高點），此時風險最小（停損就在極值上方）、報酬最大（整段新移動在前方）。確認之後，好賺的已賺完，你在買高（對下降趨勢反轉而言是賣低）。所以你用「押在確認前（搭配緊停損）」換取最佳盈虧比，接受較低勝率。</p>
+<p><strong>反轉 vs 順勢的優劣、壓縮劣勢的原則。</strong>
+- <strong>優勢</strong>：極佳盈虧比（極值處的微小停損、巨大潛在移動）、進在新趨勢的最起點、抓到轉折。
+- <strong>劣勢</strong>：勝率低（多數反轉失敗）、逆動能而行、心理難、需要精準時機。
+- <strong>壓縮劣勢的原則</strong>：只取多重確認的反轉——趨勢線突破＋失敗測試＋在重要磁體＋足夠規模的反轉形態。要求匯合；要求前趨勢已衰竭／高潮；用失敗測試進場（最佳盈虧比）；停損保持緊、接受常被掃；分批了結。別在沒有這些條件下淡化強趨勢。核心：只在反轉被「破趨勢線＋失敗測試」架構起來時做，別憑單一反轉棒做。</p>
+<p><strong>反轉交易的四種結果比例。</strong> Brooks 給的是粗略概念，可記成一個堪用的啟發式：波段獲利、剝頭皮獲利、盈虧平衡、虧損<strong>大致各佔約四分之一</strong>。重點不在精確數字，而在<strong>這筆交易之所以為正，是因為那少數的波段贏家遠大於虧損</strong>——你會有很多不成功的，所以成功波段那幾筆必須付得起它們。（這也解釋了為何反轉交易必須抱得住贏家、砍得掉不成功的。）</p>
+<p><strong>通道趨勢線側 vs 通道線側進場、為何反轉漸明時數學優勢反降、123 法則的劣勢。</strong> 以「預期一個下降通道反轉向上」為例：
+- <strong>通道線側進場</strong>＝在通道線（下緣、價格向下過衝處）買——買空頭通道線的過衝（一個高潮式低點）。優勢：最好的價、微小停損、抓到精確低點；劣勢：接落刀、勝率較低、趨勢可能延續（通道線再被穿破）。
+- <strong>趨勢線側進場</strong>＝在空頭趨勢線（上緣）被突破後買——在突破趨勢線時／趨勢線突破後的回調買。優勢：更多確認（趨勢線破＝多頭有力）、勝率較高；劣勢：較差的價、較大停損、較晚、移動可能已走掉。
+- <strong>為何反轉漸明時數學優勢反降</strong>：違反直覺但關鍵——當你在通道線買過衝（反轉尚不明朗），你有微小停損與巨大報酬（最佳盈虧比）。隨著反轉變明朗（趨勢線破、價格上升），停損變大、剩餘報酬變小——所以盈虧比（數學優勢）其實<strong>變差</strong>，即使勝率變好。最早、最不確認的進場有最好的數學；最確認的進場有最差的數學。這就是反轉交易者的兩難：確認是要用優勢去換的。
+- <strong>123 法則的劣勢</strong>：「1-2-3」反轉（1＝趨勢線破、2＝測試極值、3＝突破回調結構／確認）是常見方法，但劣勢是到了第 3 點（確認、在「2」回調結構的突破進場）你進得<strong>太晚</strong>——停損很遠（在整個 123 結構之外）、移動可能已大半走完，盈虧比差。123 給較高勝率、較差數學；它在強趨勢裡也產生很多假訊號（「3」的突破失敗）。所以 123 是個合理框架，但它的晚進場侵蝕優勢。</p>
+<p><strong>對決線如何助益反轉、用急速與通道組合做反轉。</strong>
+- <strong>對決線於反轉</strong>：當趨勢線與通道線（或順勢線與逆勢線）匯合／相交，「對決」分勝負——在通道線過衝處、趨勢線同時被突破，就標記反轉。用它提升期望，因為它給一個精準、匯合的進場。
+- <strong>急速與通道組合做反轉</strong>：急速與通道趨勢傾向反轉回到通道的<strong>起點</strong>（突破點）——所以一個多頭急速與通道做頭後，你可以做向下反轉，瞄準通道起點。
+  - <strong>進場</strong>：通道頂部的反轉（失敗的新高／通道線過衝）。
+  - <strong>止損</strong>：高點上方。
+  - <strong>止盈</strong>：通道起點（急速的發射點）——一個類等距目標。</p>
+<p>這是高機率反轉目標，因為急速與通道可靠地回撤到通道起點。</p>
+<p><strong>末端旗形（Final Flag）、什麼旗形回調可能成為末端旗形。</strong> 末端旗形是趨勢反轉前的<strong>最後一面旗</strong>——趨勢末端的小旗，突破（最後一推）後反轉。什麼回調會成為末端旗形：在延伸趨勢之後（多段）、在重要磁體／等距目標處、動能已衰減時形成的旗——這面旗的突破是「迴光返照」（短暫的新極值）然後失敗。你不總能事先確定，但「趨勢晚期、在目標處、弱突破」的旗是候選。</p>
+<p><strong>用末端旗形做反轉、止盈止損。</strong> 當一個（疑似）末端旗形突破後失敗（突破反轉回旗形內／穿過），你在反轉方向進場。
+- <strong>進場</strong>：末端旗形突破的失敗上（例如多頭趨勢頂，旗形向上突破、做出勉強的更高高點、然後反轉向下 → 你賣）。
+- <strong>止損</strong>：失敗突破高點上方（末端旗形極值上方）。
+- <strong>止盈</strong>：向下的等距／前一段移動的起點／波段。</p>
+<p>邏輯：末端旗形套住最後一批買方；他們的出場為反轉提供燃料。停損緊（就在勉強的新高之上），盈虧比極佳。</p>
+<p><strong>這些反轉方法可期待多大的逆勢移動。</strong> 對<strong>大型</strong>反轉，期待大移動——至少一個等於反轉形態的等距，常是一整段新趨勢（一個波段）。對<strong>小型</strong>反轉（趨勢內，如小段的末端旗形），期待較小移動——一個回調或一段推動。期待移動的規模，隨反轉形態的大小與反轉的「大型程度」而縮放。大型趨勢反轉 → 期待與前趨勢波段相當的移動；小型反轉 → 剝頭皮／小波段。</p>
+<p><strong>持倉中能否動態辨識有利／不利現象、決定延遲或提早離場。</strong> 能，而且必須。持倉中讀價格行為：有利跡象（你方向的強跟進、趨勢棒、突破關鍵價位、套住對手）→ 抱住／延遲離場（讓它波段）。不利跡象（弱跟進、舊趨勢重新顯強、一根強的逆向棒、抵達磁體）→ 提早離場／取剝頭皮。你動態管理：若它在運作（像真反轉），抱到波段；若它在掙扎（像又一個失敗反轉），取你能取的、出場。這種主動管理是必須的，因為反轉勝率低——你靠「砍掉不成功的、抱住成功的」來保護資本。</p></div></article>
+<article class="lesson" id="L17"><div class="lh"><span class="lid">L17</span><div class="lt"><h3>其他交易方法</h3><p class="en">MA Gaps & Other Methods</p></div></div><div class="lbody"><p><strong>順勢壓力漸減、逆勢壓力漸增時的圖表特徵。</strong> 趨勢棒變小、重疊變多、回調變深、十字星、無法以信服力做出新極值、趨勢線被突破、趨勢轉成寬幅通道再轉區間、高潮、背離（價格做新極值但動能沒有）、回調摸到／跌破 EMA、較大的逆勢棒出現。這些是 L08 的「寬幅通道→區間」徵兆與 L07 的反轉預警合在一起。</p>
+<p><strong>首次回調序列（First Pullback Sequence）。</strong> 強突破／趨勢開始後，<strong>第一次回調</strong>是高機率順勢進場，且傾向以一個序列展開。序列中陸續發生的事件：突破（急速）→ 第一次回調（常到 EMA 或一個小旗）→ 首次回調通常不反轉趨勢（首次反轉嘗試失敗）→ 在首次回調順勢進場 → 趨勢恢復到新極值 → 等距。Brooks 把「首次回調」描述為常是 L1/H1 或 H2 的可靠 setup，因為趨勢新鮮。序列＝強移動、小回調、順勢訊號、恢復、測試極值。</p>
+<p><strong>均線缺口（Moving Average Gap）。</strong> 價格與均線之間的「缺口」——一根不觸及 EMA 的棒。多頭趨勢的回調若跌破 EMA，它是一根「最高點仍在 EMA 之下」的棒（與 EMA 之間留有缺口）；空頭趨勢的回調則對稱地是一根「最低點仍在 EMA 之上」的棒。</p>
+<p><strong>20 均線缺口、第一均線缺口。</strong> <strong>20 均線缺口</strong>＝相對於 20 根 EMA（Brooks 的標準）的缺口。<strong>第一均線缺口（1st MA Gap）</strong>＝回調中的第一根缺口棒／強趨勢後、價格第一次與 EMA 拉開缺口的那一根。</p>
+<p><strong>為何 20 均線缺口與第一均線缺口傾向使價格重回趨勢、測試原極值。</strong> 強趨勢很少讓價格長時間停在 EMA 的錯誤側／離 EMA 太遠。第一均線缺口標記回調的<strong>衰竭點</strong>——逆勢延伸的最大處——而那正是順勢交易者重新進場的地方。EMA 是磁體，把價格拉回；一旦價格回到 EMA，趨勢動能就帶它去測試（常是超越）前一極值。「第一個」缺口可靠，是因為趨勢仍強——趨勢「應得」至少再測一次它的極值。</p>
+<p><strong>如何利用此特性盈利、止盈止損。</strong> 多頭趨勢裡，看到第一均線缺口棒（在 EMA 之下／拉開的回調衰竭）時，順勢買——在向上反轉／訊號棒上方突破／價格折返向 EMA 時進場。
+- <strong>止損</strong>：回調低點下方（均線缺口棒低點／擺動低點之下）。
+- <strong>止盈</strong>：先到 EMA（剝頭皮），再到前趨勢高點／一個等距（波段）——期待測試舊極值。</p>
+<p>所以你可以剝頭皮到 EMA，或波段到新高。</p>
+<p><strong>價格乖離均線的時長與幅度如何拿捏。</strong> 你要的乖離（缺口）要有意義、但別過度。缺口太小＝沒有衰竭（沒優勢）。乖離太大／太久（在「多頭」趨勢裡價格連續多根遠在 EMA 之下）＝趨勢可能已反轉（它不再是健康的多頭趨勢）。恰當範圍：一個顯示回調已被拉伸、但價格只是剛／短暫離開趨勢側的清楚缺口——一個第一缺口，而非延長的遠征。Brooks：走得太遠／太久的回調，已不是回調，而是反轉。所以交易那個第一的、受控的缺口；避開那個深的、延長的。</p>
+<p><strong>什麼條件下第一均線缺口很可能失效。</strong> 若回調太深／太強（強逆勢動能、多頭趨勢裡出現大空頭棒）、若趨勢線被決定性突破、若已經多段／趨勢成熟、若已形成重要反轉形態、若價格在 EMA 錯誤側停留多根（出現第二、第三缺口）、若向下移動是高潮式且持續——那麼第一均線缺口失效，市場不恢復、反而反轉（這個「趨勢」其實在結束）。本質上：若逆勢移動具備大型反轉的特徵（L07 要件），均線缺口救不了趨勢。</p></div></article>
+<div class="synth"><div class="synth-tag">本卷小結 · Synthesis</div><p>L13–L16 其實是把同一套骨架，分別校準到四種脈絡上：</p>
+<table>
+<thead>
+<tr>
+<th>脈絡</th>
+<th>偏向</th>
+<th>進場</th>
+<th>止損</th>
+<th>止盈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>急速（L13）</strong></td>
+<td>只順勢</td>
+<td>收線市價、突破追進、逆1失敗買</td>
+<td>訊號棒／急速之外（較寬）</td>
+<td>等距／抱住趨勢</td>
+</tr>
+<tr>
+<td><strong>回調（L14）</strong></td>
+<td>順勢</td>
+<td>雙重底／楔形旗 H2、對決線</td>
+<td>旗形／訊號棒之外</td>
+<td>前極值／等距（波段）</td>
+</tr>
+<tr>
+<td><strong>區間（L15）</strong></td>
+<td>逆向（淡化邊緣）</td>
+<td>邊緣失敗突破、真空過衝淡化</td>
+<td>邊緣／過衝之外</td>
+<td>另一側／中段（剝頭皮）</td>
+</tr>
+<tr>
+<td><strong>反轉（L16）</strong></td>
+<td>逆勢（需確認）</td>
+<td>失敗測試、末端旗形、通道線過衝</td>
+<td>極值之外（緊）</td>
+<td>通道起點／等距（波段）</td>
+</tr>
+</tbody>
+</table>
+<p>選錯脈絡，就是把區間的淡化邏輯用到急速上（被輾過）、或把急速的追進邏輯用到區間上（被磨死）、或在強趨勢裡搶反轉（最常見的爆倉）。L17 的均線缺口與首次回調序列，則是判斷「趨勢還健不健康、該繼續順勢還是準備反轉」的兩個進階溫度計。</p>
+<p>而這一切的前提，仍是 L12 那個選擇：<strong>先知道你是波段還是剝頭皮交易者，再匹配進出場與持倉方式——千萬別賺剝頭皮的利、卻抱波段的虧。</strong></p></div>
+<div class="section-div" id="sec-5"><span class="sec-num">05</span><div class="sec-h"><h2>交易日示例</h2><p class="en">Trading Day Examples</p></div></div>
+<article class="lesson special" id="L18"><div class="lh"><span class="lid">18·19</span><div class="lt"><h3>交易日示例（上 / 下）</h3><p class="en">Trading Day Examples</p></div></div><div class="lbody"><p>這兩課是逐根 K 線的實戰走盤，沒有獨立的概念問句——它們是把 L01–L17 全部套到真實一天上的<strong>應用</strong>。對應的可操作工具是 <strong>走盤覆盤台</strong>（固定順序、逆勢安全閥、覆盤摘要輸出）與 <strong>走盤決策樹</strong>（順勢／逆勢二元決策，逆勢必過四道安全閥）。把示例當成「拿任一天的 MES／ES 圖、用這兩個工具跑一遍」即可。</p></div></article>
+<div class="section-div" id="sec-6"><span class="sec-num">06</span><div class="sec-h"><h2>課程總結</h2><p class="en">Course Summary</p></div></div>
+<article class="lesson" id="L20"><div class="lh"><span class="lid">L20</span><div class="lt"><h3>以交易為志業</h3><p class="en">Trading as a Vocation</p></div></div><div class="lbody"><h3>輸入 / 處理 / 輸出：把決策拆成三段，防止行為失靈</h3>
+<p>一筆交易決策是一條管線。<strong>行為失靈，幾乎都是三段之間的「汙染」</strong>：</p>
+<ul>
+<li><strong>輸入（Input）· 你是中立的觀察者。</strong> 客觀讀盤——脈絡、Always-In、磁體、段數、原始價格行為。失靈模式：選擇性知覺／確認偏誤——只看到你想看到的那個底。紀律：記錄「是什麼」，不是「你要什麼」。</li>
+<li><strong>處理（Process）· 你是規則的執行者，不是創作者。</strong> 把規則套到輸入上——setup 要件、交易者方程式、決策樹 → 判定「是否有有效交易」。失靈模式：合理化（凹規則去製造一筆交易）或癱瘓。紀律：規則綁定、能機械就機械。</li>
+<li><strong>輸出（Output）· 你是紀律的搬運工。</strong> 執行——下單、止損、止盈、持倉管理。失靈模式：猶豫、移動停損、砍掉贏家、報復性交易、超量下單。紀律：嚴格照處理階段的判定執行。</li>
+</ul>
+<p>關鍵防呆是<strong>不讓輸出的情緒逆流</strong>。抄底正是典型的逆流：「我想抄到底」（輸出端的慾望）汙染了「我看到一個底」（輸入端的幻覺），再讓你跳過反轉要件（處理端的偷工）。三段一旦串味，你以為在讀盤，其實在自我說服。</p>
+<p>你那個 <code>缠论六玛</code> 的 debounced 決策面板，本質就是把「處理」這一段機械化、並用 debounce 擋掉雜訊汙染——它是這個三段模型在工程上的落實。覆盤台的安全閥則是在「輸出」前，硬攔一道「你這是不是輸出端情緒在逆流」的閘。</p>
+<h3>把模糊概念具體化：決策樹</h3>
+<p>模糊 → 可檢核的二元條件。
+- 「強趨勢」→ 連續趨勢棒收極端？Y/N；價在 EMA 同側？Y/N；回調 &lt; X 根？Y/N。
+- 建一棵樹：趨勢 or 區間？（多元：spike／channel／range）→ 若趨勢：順勢回調在？→ H2？→ 交易者方程式為正？→ 進 ／ 等。
+- Brooks 的整套教學，本身就是一棵巨大的決策樹（Always-In？什麼階段？什麼 setup？訊號棒品質？脈絡？）。</p>
+<p><strong>價值</strong>在於：把「壓力下的臨場裁量」換成「平靜時的規則編寫」。冷靜時決定邏輯、實時只執行——這正是你用 Pine Script 在做的事：把裁量讀盤編碼成確定性條件。</p>
+<p><strong>二元優於多元</strong>：二元節點最乾淨、最少歧義、最好測試（也最好寫進指標）。只在市場真有離散狀態（如四階段）時用多元；否則把一個多元問題拆成一串二元。</p>
+<h3>處理曖昧與非典型案例</h3>
+<p>連續的市場 vs 離散的樹，灰區永遠存在。怎麼處理：</p>
+<ol>
+<li><strong>模糊時的預設值＝不做／等。</strong> 樹分不清時，答案不是硬選一個分支，而是站開。曖昧本身就是訊號（通常代表雙邊／區間＝無優勢）。「最好的交易是顯而易見的。」</li>
+<li><strong>用分級吸收模糊。</strong> 同一個 setup 給 A／B／C 級，只取 A／B。這是用一點多元去消化純二元吃不下的灰度。</li>
+<li><strong>分層。</strong> 先一道「這到底可不可交易？」的快閘濾掉雜亂，細樹只在乾淨 setup 上跑。你的 debounce 就是這道快閘。</li>
+<li><strong>非典型案例 → 記錄、不交易、事後覆盤。</strong> 樹建立在典型案例上；非典型出現時，紀律的回應是跳過＋丟進覆盤資料庫。久了，反覆出現的「非典型」要嘛長出一條新分支（若它其實是個模式），要嘛留在「不做」桶裡。<strong>樹靠覆盤過的案例 append 而成長，不靠實時即興</strong>——這正好是你 audit-first、append-only 的工作流。</li>
+<li><strong>接受樹會偶爾錯。</strong> 目標不是完美分類器，是一致的正期望分類器。寧可錯過好交易（false negative），也不要做許多壞交易（false positive）——尤其逆勢的 false positive 代價更高。</li>
+</ol>
+<h3>成長軌跡：四個階段，與內家拳的進程</h3>
+<p>交易者的發展通常分四階段：</p>
+<ol>
+<li><strong>無意識的無能</strong>——不知道自己不知道；以為簡單；賭博。</li>
+<li><strong>有意識的無能</strong>——發現有多難；開始學；大量虧損；多數人在此放棄。</li>
+<li><strong>規則期（有意識的勝任）</strong>——有方法、機械地遵守、費力且不自然、賺一點但精疲力竭。多數認真的交易者長期卡在這一階。</li>
+<li><strong>流暢（無意識的勝任）</strong>——讀盤自動化、決策樹內化、靈活適配、紀律不再是掙扎。少數人到達。</li>
+</ol>
+<p>這條軌跡，正是內家拳的進程：<strong>招熟 → 懂勁 → 階及神明</strong>。先學會招式（setup）、再理解招式底下的勁路（為什麼——動能與價值交易者的競合、那條數學）、最後招式化於無形、應物自然（懂勁 → 神明）。Al Brooks 反覆說的也是同一件事：先學讀 PA → 發展方法 → 發展遵守方法的紀律 → 發展能無限期執行的心性。</p>
+<p>而「能不能活得夠久（不爆倉）走完這條路」，是唯一的入場券。第 3 階到第 4 階之間，淘汰人的從來不是不夠聰明，是熬不住規則期那段「正確但不爽」的長路。</p>
+<h3>為何視為志業，而非賺錢工具</h3>
+<p>若錢是你唯一的動機，每個虧損的日子都在攻擊你的動機，而變異數終會把你擊垮。<strong>P&amp;L 是太吵的回饋訊號</strong>——短期內你可以全做對而虧、全做錯而賺。把成長感綁在 P&amp;L 上，等於坐一台終究會把你甩下來的情緒雲霄飛車——這就是「因短期績效起伏而失去熱情」的機制。</p>
+<p>若把它當成一門手藝、一項志業——一個終身的技能發展計畫——你的回饋訊號就變成「我有沒有照流程、有沒有學到、讀盤有沒有進步」，<strong>這個訊號在你的控制之內，而且沒那麼吵</strong>。你可以虧損的一天卻是好的一天（照了流程、學到了東西）。這個「把過程與結果解耦」的能力，才是能撐下去的東西。</p>
+<p>工具 vs 志業的差別：工具是你拿來換別的東西（錢）；志業是你藉以發展自己的東西。錢從精通裡長出來，不是反過來。</p>
+<h3>找到樂趣、避免燃盡</h3>
+<ul>
+<li><strong>用流程（而非結果）評量自己。</strong> 我們做的那個走盤覆盤台，評的就是紀律分數與安全閥違規次數，不只是 P&amp;L——它把你的回饋訊號從「賺多少」換成「做得對不對」。</li>
+<li><strong>把每一筆、每一天當成一次練習的 rep</strong>，每次虧損當數據，每個錯誤當教訓。好奇驅動的姿態，比輸贏驅動的姿態耐磨得多。</li>
+<li>對你而言，這條線可以直接接上你已經在走的修行框架。<strong>交易是一面照心的鏡子</strong>：抄底的衝動不是技術問題，是習氣（唯識所謂的種子現行）。紀律不是壓抑那個衝動，而是「觀察它、卻不被它驅動」——這跟內家拳的鬆、跟止觀的觀，是同一件事。市場於是成了你的道場；而 心靈華嚴 的事事無礙，落到實處，也就是在每一根 K 線的當下，讓脈絡、磁體、段數彼此圓融無礙地一同呈現。</li>
+</ul>
+<p>均衡心（不因贏而狂喜、不因虧而崩潰）和你在禪修／內家拳裡養的是同一個。這不是雞湯——它是這份工作能不能做二十年的<strong>技術條件</strong>。</p></div></article>
+<div class="section-div" id="capstone"><span class="sec-num">∑</span><div class="sec-h"><h2>整套回顧</h2><p class="en">The Through-Line</p></div></div><div class="synth capstone"><table>
+<thead>
+<tr>
+<th>板塊</th>
+<th>課次</th>
+<th>給了你什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>交易前導</strong></td>
+<td>L01–L02</td>
+<td>認清這場遊戲（80% 無序、微小優勢）＋學會讀圖的語言</td>
+</tr>
+<tr>
+<td><strong>市場循環</strong></td>
+<td>L03–L08</td>
+<td>突破 → 測試 → 回調 → 區間 → 反轉的循環引擎</td>
+</tr>
+<tr>
+<td><strong>讀圖技術</strong></td>
+<td>L09–L11</td>
+<td>磁體（哪裡）、等距（多遠）、計數（第幾段）的座標系</td>
+</tr>
+<tr>
+<td><strong>建倉方案</strong></td>
+<td>L12–L17</td>
+<td>把座標系套到四種脈絡的具體進出場 ＋ 逆勢安全閥</td>
+</tr>
+<tr>
+<td><strong>交易日示例</strong></td>
+<td>L18–L19</td>
+<td>逐根實戰——已落實為「走盤覆盤台」工具</td>
+</tr>
+<tr>
+<td><strong>課程總結</strong></td>
+<td>L20</td>
+<td>把整套變成可無限執行的決策系統 ＋ 自我修行</td>
+</tr>
+</tbody>
+</table>
+<p>整套課其實在回答同一個問題的不同層次——</p>
+<blockquote>
+<p><strong>在這個 80% 時間無序、你只握有微小優勢的賽局裡，如何一致地把那個小優勢兌現，並在過程中不毀掉自己？</strong></p>
+</blockquote>
+<p>前 11 課（L01–L11）給你<strong>優勢的來源</strong>：讀懂市場在做什麼。中間 6 課（L12–L17）給你<strong>兌現的方法</strong>：在對的脈絡用對的方案。最後 L20 給你那兩個最難、也最決定生死的詞——<strong>「一致」與「不毀掉自己」</strong>。</p>
+<p>讀盤技術只佔這條路的一小段；真正分隔出長期存活者的，是 L20 那層——把模糊讀盤工程化成決策樹、把情緒隔離在三段管線之外、把回饋訊號從 P&amp;L 換成流程、把交易當成一條跟內家拳同構的自我修煉之路。</p></div>
+<div class="section-div" id="dtree"><span class="sec-num">⌥</span><div class="sec-h"><h2>走盤決策樹</h2><p class="en">Live Decision Tree · 順勢／逆勢 + 安全閥四閘</p></div></div>
+<div class="dtree-tool">
+  <p class="dt-intro">實時走盤用：一個節點一個問題、兩顆按鈕點下去，走到結論。<strong>曖昧一律預設站開；逆勢必過四道安全閥。</strong>結論可複製貼入覆盤台交易卡。</p>
+  <div id="dt-top"></div>
+  <div class="trail" id="dt-trail"><span class="trail-empty">從根節點開始 ↓</span></div>
+  <div id="dt-stage"></div>
+  <div class="controls">
+    <button class="btn" id="dt-back" onclick="dtBack()" disabled>← 上一步</button>
+    <button class="btn" id="dt-restart" onclick="dtRestart()">重新開始</button>
+  </div>
+  <div class="dt-foot">
+    <div class="legend">
+      <span class="lg"><span class="dot" style="background:var(--long)"></span>進場</span>
+      <span class="lg"><span class="dot" style="background:var(--warn)"></span>謹慎／逆勢閥開</span>
+      <span class="lg"><span class="dot" style="background:var(--danger)"></span>不做／閥門關</span>
+      <span class="lg"><span class="dot" style="background:var(--dim)"></span>站開／等</span>
+    </div>
+    依 L20 理念：曖昧預設站開、逆勢必過四道安全閥。與覆盤台同調。
+  </div>
+</div>
+
+    <footer class="site-foot">
+      Al Brooks Price Action — 大綱解答 L01–L20 · 雙語單頁學習站<br>
+      內容來源：四卷 Markdown（append-only）。修訂內容請改 .md 後重新 build。<br>
+      L18／L19 為逐根實戰，已落實為「走盤覆盤台」與「走盤決策樹」互動工具。
+    </footer>
+  </main>
+
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 頂部</button>
+
+<script>
+  // reading progress + back-to-top
+  var prog=document.getElementById('progress'), bt=document.getElementById('backtop');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct = max>0 ? (h.scrollTop/max*100) : 0;
+    prog.style.width = pct + '%';
+    bt.classList.toggle('show', h.scrollTop>600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+</script>
+<script>
+(function(){
+const TREE = {
+    q1:{type:'q', tag:'顯而易見', q:'當前狀態夠「顯而易見」嗎？', hint:'一眼能定趨勢還是區間？分不清，就是分不清。',
+        yes:{label:'是',sub:'看得清',to:'q2'}, no:{label:'否',sub:'說不清',to:'leaf_ambig'}},
+
+    q2:{type:'q', tag:'型態', q:'是趨勢嗎？', hint:'趨勢＝單邊、有方向推進；否＝區間／寬幅雙邊。',
+        yes:{label:'趨勢',sub:'單邊',to:'q3'}, no:{label:'區間',sub:'雙邊',to:'q9'}},
+
+    q3:{type:'q', tag:'方向', q:'你要做的方向，與趨勢同向嗎？', hint:'同向＝順勢；反向＝逆勢（將進入安全閥）。',
+        yes:{label:'順勢',sub:'with-trend',to:'q4'}, no:{label:'逆勢',sub:'counter',to:'sv1'}},
+
+    // ---- 順勢分支 ----
+    q4:{type:'q', tag:'強度', q:'處於急速或窄幅通道（強趨勢）嗎？', hint:'急速＝接連趨勢棒、幾無回調；窄通道＝小回調、貼 EMA。',
+        yes:{label:'急速/窄通道',sub:'spike',to:'q5'}, no:{label:'寬通道',sub:'broad',to:'q6'}},
+
+    q5:{type:'q', tag:'突破', q:'這是有效突破、有強跟進嗎？', hint:'大實體、收極端、有 FT 棒＝有效；小實體大尾收中段＝弱。',
+        yes:{label:'是',sub:'強',to:'leaf_spike_enter'}, no:{label:'否',sub:'弱',to:'leaf_spike_wait'}},
+
+    q6:{type:'q', tag:'回調', q:'順勢回調出現結束跡象了嗎？', hint:'守住 EMA／磁體 ＋ 順勢訊號棒（H2 等）。',
+        yes:{label:'是',sub:'已表態',to:'q7'}, no:{label:'否',sub:'未表態',to:'leaf_pb_wait'}},
+
+    q7:{type:'q', tag:'段數', q:'這是第 3 段推動以上嗎？', hint:'先數段。2–3 推之後常回調，順勢優勢流失。',
+        yes:{label:'第3段+',sub:'成熟',to:'leaf_mature'}, no:{label:'第1-2段',sub:'新鮮',to:'q8'}},
+
+    q8:{type:'q', tag:'R:R', q:'交易者方程式為正嗎？', hint:'到下一個磁體的獎勵 ≥ 風險？',
+        yes:{label:'是',sub:'正期望',to:'leaf_pb_enter'}, no:{label:'否',sub:'不足',to:'leaf_rr_no'}},
+
+    // ---- 逆勢分支：安全閥四閘 ----
+    sv1:{type:'q', tag:'趨勢線', q:'趨勢線已被突破了嗎？', hint:'安全閥 1／4 · 逆勢方是否展現動能。',
+        yes:{label:'是',sub:'已破',to:'sv2'}, no:{label:'否',sub:'未破',to:'leaf_sv_fail1'}},
+
+    sv2:{type:'q', tag:'失敗測試', q:'已有對極值的失敗測試嗎？', hint:'安全閥 2／4 · lower high／higher low，或過衝後反轉。',
+        yes:{label:'是',sub:'已失敗',to:'sv3'}, no:{label:'否',sub:'無',to:'leaf_sv_fail2'}},
+
+    sv3:{type:'q', tag:'磁體', q:'在重要磁體處嗎？', hint:'安全閥 3／4 · major swing／整數／等距／區間緣。',
+        yes:{label:'是',sub:'在磁體',to:'sv4'}, no:{label:'否',sub:'不在',to:'leaf_sv_fail3'}},
+
+    sv4:{type:'q', tag:'衰竭', q:'前趨勢已衰竭或高潮嗎？', hint:'安全閥 4／4 · 背離／十字星／climax／EXHAUST。',
+        yes:{label:'是',sub:'已衰竭',to:'leaf_ct_enter'}, no:{label:'否',sub:'仍強',to:'leaf_sv_fail4'}},
+
+    // ---- 區間分支 ----
+    q9:{type:'q', tag:'區間確認', q:'區間已確認了嗎？', hint:'兩個邊緣都有失敗突破？兩推上、兩推下？',
+        yes:{label:'是',sub:'已確認',to:'q10'}, no:{label:'否',sub:'未確認',to:'leaf_range_unconfirmed'}},
+
+    q10:{type:'q', tag:'位置', q:'價格在區間邊緣嗎？', hint:'邊緣才有優勢；中段＝碰頂碰底一樣可能。',
+        yes:{label:'邊緣',sub:'edge',to:'q11'}, no:{label:'中段',sub:'middle',to:'leaf_middle'}},
+
+    q11:{type:'q', tag:'意圖', q:'你要順著「回到區間內」做嗎？', hint:'是＝淡化邊緣（頂賣／底買）；否＝做突破方向。',
+        yes:{label:'淡化邊緣',sub:'fade',to:'q12'}, no:{label:'做突破',sub:'breakout',to:'q13'}},
+
+    q12:{type:'q', tag:'邊緣訊號', q:'邊緣出現失敗突破／反轉訊號了嗎？', hint:'別預設邊緣會守，等它表態。',
+        yes:{label:'是',sub:'已反轉',to:'leaf_fade_enter'}, no:{label:'否',sub:'未現',to:'leaf_fade_wait'}},
+
+    q13:{type:'q', tag:'再突破', q:'是「突破→回調→再突破」的第二次突破嗎？', hint:'首破 ~80% 失敗；再突破才可靠。',
+        yes:{label:'是',sub:'2nd BO',to:'leaf_bo_enter'}, no:{label:'否',sub:'首破',to:'leaf_bo_wait'}},
+
+    // ---- 葉節點 ----
+    leaf_ambig:{type:'leaf', kind:'wait', title:'站開 · 等待',
+        body:'當前狀態不夠顯而易見。曖昧本身＝雙邊＝無優勢。最好的交易，是一眼就看得出來的。', rows:[]},
+
+    leaf_spike_enter:{type:'leaf', kind:'go', title:'順勢進場 · 急速追進',
+        body:'強趨勢、有效突破，追漲殺跌在此有道理。',
+        rows:[['方案','收線市價（Buy/Sell the Close）；或逆 1 失敗、順 1 成功'],['止損','訊號棒外（較寬，急速不深回）'],['止盈','等距（急速高度投射）或抱住趨勢分批'],['風格','波段']]},
+
+    leaf_spike_wait:{type:'leaf', kind:'wait', title:'等 · 別追弱突破',
+        body:'突破弱（小實體／大尾／收中段）或無跟進。等一個小回調（H1／H2）再順勢進，或等下一個有效突破。', rows:[]},
+
+    leaf_pb_wait:{type:'leaf', kind:'wait', title:'等 · 回調未結束',
+        body:'回調尚未出現結束跡象——沒守住磁體、沒有順勢訊號棒。別接下落的刀，等它表態。', rows:[]},
+
+    leaf_mature:{type:'leaf', kind:'caution', title:'趨勢成熟 · 優勢流失',
+        body:'已達第 3 段以上。順勢追進的數學優勢正在流失，2–3 推後常回調。',
+        rows:[['建議','只剝頭皮了結，或等反轉要件確立後做反轉'],['不要','在此重倉順勢追進']]},
+
+    leaf_pb_enter:{type:'leaf', kind:'go', title:'順勢進場 · 回調',
+        body:'趨勢中的回調，最好的順勢機會——好的盈虧比、趨勢動能在背後。',
+        rows:[['方案','雙重底／楔形旗 H2（或對決線）'],['止損','旗形／訊號棒外'],['止盈','前極值／等距'],['風格','波段']]},
+
+    leaf_rr_no:{type:'leaf', kind:'wait', title:'站開 · R:R 不足',
+        body:'到下一個磁體的空間，不足以覆蓋停損。交易者方程式不為正，放掉。', rows:[]},
+
+    leaf_sv_fail1:{type:'leaf', kind:'no', title:'閥門關閉 · 不做',
+        body:'趨勢線未破＝市場還在趨勢中＝你這是抄底。強趨勢的首次反轉嘗試多半失敗。',
+        rows:[['若硬要','只能微停損剝頭皮，且接受高機率失敗']]},
+
+    leaf_sv_fail2:{type:'leaf', kind:'no', title:'閥門關閉 · 不做',
+        body:'沒有對極值的失敗測試＝反轉尚未被掙得。最佳反轉進場在「失敗測試」那一刻，現在不是。', rows:[]},
+
+    leaf_sv_fail3:{type:'leaf', kind:'no', title:'閥門關閉 · 不做',
+        body:'不在重要磁體處＝你的停損沒有依靠，盈虧比會很差。等價格行抵磁體再評估。', rows:[]},
+
+    leaf_sv_fail4:{type:'leaf', kind:'no', title:'閥門關閉 · 不做',
+        body:'前趨勢未見衰竭（無背離／高潮／EXHAUST）＝強趨勢的首次反轉嘗試傾向失敗。別在強趨勢裡搶反轉。', rows:[]},
+
+    leaf_ct_enter:{type:'leaf', kind:'caution', title:'閥門開啟 4/4 · 逆勢進場',
+        body:'四道閥全過——反轉已被掙得。但仍是逆勢，勝率低、需要主動管理。',
+        rows:[['方案','失敗測試／末端旗形／通道線過衝（對決線）'],['止損','極值外（緊）'],['止盈','通道起點／等距'],['風格','波段'],['提醒','接受常被掃；抱住成功的、砍掉掙扎的；優勢在確認前最佳']]},
+
+    leaf_range_unconfirmed:{type:'leaf', kind:'wait', title:'等 · 區間未確認',
+        body:'還沒有兩個邊緣都出現失敗突破。等區間成立（兩推上、兩推下），或暫以趨勢邏輯處理。', rows:[]},
+
+    leaf_middle:{type:'leaf', kind:'wait', title:'站開 · 區間中段',
+        body:'中段＝碰到頂和碰到底一樣可能＝50/50＝無優勢。區間裡只在邊緣交易。', rows:[]},
+
+    leaf_fade_enter:{type:'leaf', kind:'go', title:'區間進場 · 淡化邊緣',
+        body:'區間邊緣、失敗突破確認後，做「回到區間內」。',
+        rows:[['方案','在頂賣／在底買（失敗突破確認後）'],['止損','邊緣／過衝外'],['止盈','中段或另一側'],['風格','剝頭皮（快速了結）']]},
+
+    leaf_fade_wait:{type:'leaf', kind:'wait', title:'等 · 待失敗突破',
+        body:'別預設邊緣會守。等邊緣出現失敗突破／反轉訊號，再淡化。', rows:[]},
+
+    leaf_bo_enter:{type:'leaf', kind:'go', title:'順勢進場 · 突破轉趨勢',
+        body:'突破→回調→再突破，濾掉了假突破，這是進入新趨勢（失衡）的高機率點。',
+        rows:[['方案','突破→回調→再突破的第二次突破'],['止損','突破回調低點／區間內'],['止盈','等距（區間高度投射）'],['風格','波段']]},
+
+    leaf_bo_wait:{type:'leaf', kind:'wait', title:'站開 · 別追首破',
+        body:'區間突破 ~80% 失敗。別追首次突破。等它回調、再突破（濾掉假突破）再進。', rows:[]},
+  };
+const KIND_LABEL = {go:'進場 · GO', caution:'謹慎 · CAUTION', no:'不做 · STOP', wait:'站開 · WAIT'};
+var path=[],current='q1';
+var TR=document.getElementById('dt-trail'),ST=document.getElementById('dt-stage'),BK=document.getElementById('dt-back');
+function trail(){ if(!path.length){TR.innerHTML='<span class="trail-empty">從根節點開始 ↓</span>';return;} TR.innerHTML=path.map(function(p){return '<span class="chip"><span class="ct">'+p.tag+'</span><span class="cv">'+p.label+'</span></span>';}).join(''); }
+function dtRender(){ trail(); var node=TREE[current]; BK.disabled=(path.length===0);
+ if(node.type==='q'){ ST.innerHTML='<div class="card"><div class="step-meta"><span class="sn">節點 '+(path.length+1)+'</span><span class="tag">'+node.tag+'</span></div><p class="qtext">'+node.q+'</p><p class="qhint">'+node.hint+'</p><div class="choices"><button class="choice" onclick="dtChoose(\'yes\')">'+node.yes.label+'<span class="csub">'+node.yes.sub+'</span></button><button class="choice" onclick="dtChoose(\'no\')">'+node.no.label+'<span class="csub">'+node.no.sub+'</span></button></div></div>'; }
+ else { var rows=node.rows.map(function(r){return '<div class="vrow"><div class="rk">'+r[0]+'</div><div class="rv">'+r[1]+'</div></div>';}).join(''); ST.innerHTML='<div class="verdict '+node.kind+'"><p class="vkind">'+KIND_LABEL[node.kind]+'</p><p class="vtitle">'+node.title+'</p><p class="vbody">'+node.body+'</p>'+(rows?'<div class="vrows">'+rows+'</div>':'')+'<button class="btn copy" onclick="dtCopyResult()">複製此結論（貼入交易卡）</button></div>'; } }
+function focusTop(){ var t=document.getElementById('dt-top'); if(t)t.scrollIntoView({behavior:'smooth',block:'start'}); }
+window.dtChoose=function(side){ var node=TREE[current],b=node[side]; path.push({id:current,tag:node.tag,label:b.label}); current=b.to; dtRender(); focusTop(); };
+window.dtBack=function(){ if(!path.length)return; current=path.pop().id; dtRender(); };
+window.dtRestart=function(){ path=[]; current='q1'; dtRender(); focusTop(); };
+window.dtCopyResult=function(){ var node=TREE[current]; var tr=path.map(function(p){return p.tag+':'+p.label;}).join(' → '); var txt='走盤決策路徑：'+tr+'\n結論：'+node.title+'\n'+node.body; node.rows.forEach(function(r){txt+='\n'+r[0]+'：'+r[1];}); var btn=document.querySelector('.dtree-tool .btn.copy'); var done=function(){btn.textContent='已複製 ✓';setTimeout(function(){btn.textContent='複製此結論（貼入交易卡）';},1600);}; function fb(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);} try{navigator.clipboard.writeText(txt).then(done,function(){fb(txt);done();});}catch(e){fb(txt);done();} };
+dtRender();
+})();
+</script>
+</body>
+</html>
